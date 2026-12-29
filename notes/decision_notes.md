@@ -447,7 +447,7 @@ Retain the coefficient interpretation table, prediction tables and both graphs a
 
 ---
 
-## Decision 3.8 – Preliminary Analysis Handover
+## Decision 3.8 – Initial Analysis Handover
 
 **Date:** 09/12/2026  
 **Contributor:** Samira
@@ -597,7 +597,7 @@ Final model selection and report conclusions remain subject to joint review and 
 
 **Date:** 29/12/2026  
 **Contributors:** Samira and Abel  
-**Additional analysis conducted by:** Samira
+**Additional analysis by:** Samira
 
 ### Decision
 
