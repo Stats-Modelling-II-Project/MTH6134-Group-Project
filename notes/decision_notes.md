@@ -489,9 +489,7 @@ The following stages were completed:
 
 ### Final Decision
 
-Proceed with independent diagnostic and sensitivity analyses before confirming the final model and statistical conclusions.
-
-**Status:** Preliminary analysis complete; final model validation pending.
+Proceed with independent diagnostic and sensitivity analyses before confirming the final model and statistical conclusions. Initial analysis is now complete, we will move onto the final model validation.
 
 ### Supporting Evidence
 
