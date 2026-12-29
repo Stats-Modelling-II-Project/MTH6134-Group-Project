@@ -815,6 +815,72 @@ The results were consistent with the previous model validation.
 
 ---
 
+## Decision 3.12 – Final Code Consolidation and Reproducibility
+
+**Date:** 29/12/2026  
+**Contributor:** Samira
+
+### Decision
+
+Consolidate the final Question 2 analysis into a self-contained R script and verify that the final model, sensitivity analyses, tables and figures can be reproduced in a clean R session.
+
+### Justification
+
+The final analysis must be reproducible without relying on previously created objects in the RStudio environment or computer-specific file paths. This ensures that other group members and the assessor can reproduce the final analytical results.
+
+### Implementation
+
+- Consolidated package loading and data preparation.
+- Added automatic output directory creation.
+- Added dataset validation checks.
+- Retained relative file paths to ensure portability.
+- Added model convergence and sample size checks.
+- Added checks for expected output files and table dimensions.
+- Added numerical checks for key statistical results.
+- Added code to record R session and package information.
+- Restarted R and executed the complete final analysis script.
+
+### Evaluation and Findings
+
+An initial execution error occurred because the working directory was outside the project repository. This was resolved by setting the working directory to the project root without introducing computer-specific paths into the saved analysis script. The complete script subsequently executed successfully. All nine expected analytical output files were confirmed to exist.
+
+The reproducibility checks confirmed:
+
+- All four fitted models converged.
+- The primary analysis retained all 46 matches.
+- The reduced sensitivity analysis contained 45 matches.
+- The final coefficient table contained two explanatory variables.
+- The complete prediction table contained 48 predictions.
+- The selected prediction table contained 10 predictions.
+- The coefficient sensitivity table contained four results.
+- The model assessment table contained 16 statistics.
+- Final AIC and BIC values matched the previously recorded results.
+- Estimated goal ratios matched the agreed final model.
+- The Pearson dispersion ratio was reproduced.
+- Observation 8 was confirmed as the most influential observation.
+- The final prediction figure was successfully regenerated.
+
+All programmed reproducibility checks passed.
+
+### Final Decision
+
+- Retain `Q2_final_analysis.R` as the consolidated script for the final model and analytical outputs.
+- Preserve the original individual analysis scripts as evidence of contributions and methodological development.
+- Retain relative file paths throughout the analysis.
+- Use the verified final outputs as the basis for the Question 2 report.
+- Include the relevant exploratory, model selection and diagnostic code in the final report appendix.
+
+### Supporting Evidence
+
+- `Q2_final_analysis.R`
+- `Q2_session_info.txt`
+- Final Question 2 analytical outputs.
+- Successful R console reproducibility checks.
+
+**Status:** Final model analysis, analytical outputs and final script reproducibility checks completed. Report write-up and appendix left to do.
+
+---
+
 # 4. Question 3 – Goals Conceded
 
 **Research question:** How are match location and opponent strength associated with the number of goals conceded by Ashford United?
