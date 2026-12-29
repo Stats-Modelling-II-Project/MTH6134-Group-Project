@@ -1,11 +1,8 @@
-# ============================================================
 # Question 2 - Final Analysis
 # Goals scored by Ashford United
-# Contributors: Samira and Abel
-# ============================================================
+# Contributors: Samira
 
 # 1. Load data and prepare variables
-
 q2_data <- read.csv("data/ashford_matches.csv")
 
 q2_data$home_away <- factor(
@@ -18,7 +15,6 @@ str(q2_data)
 colSums(is.na(q2_data))
 
 # 2. Compare linear and quadratic rank specifications
-
 # Additive Poisson model
 m_linear <- glm(
   goals_scored ~ home_away + opponent_rank,
@@ -84,7 +80,6 @@ anova(
 )
 
 # 4. Summarise model specification sensitivity
-
 linearity_sensitivity <- data.frame(
   Dataset = c(
     "All matches",
@@ -127,7 +122,6 @@ linearity_sensitivity <- data.frame(
 print(linearity_sensitivity)
 
 # 5. Save sensitivity analysis results
-
 dir.create(
   "outputs/model_comparisons",
   recursive = TRUE,
@@ -176,4 +170,3 @@ write.csv(
   "outputs/model_comparisons/Q2_linearity_LRT.csv",
   row.names = FALSE
 )
-
