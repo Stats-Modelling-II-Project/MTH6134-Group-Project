@@ -39,6 +39,7 @@ record whenever they complete a meaningful task.
 | 29/12/2026 | Samira | Q2 | Added R session and package information recording to support reproducibility. | `Q2_session_info.txt` |
 | 29/12/2026 | Samira | Q2 | Documented the final code consolidation and successful reproducibility checks in the group decision notes. | `decision-notes.md` – Decision 3.12 |
 | 29/12/2026 | Samira | Q2 | Consolidated the individual and final analysis scripts into a reproducible R code appendix, removing duplication and retaining all code required to reproduce the reported results and figures. | `code/Q2_appendix.R` |
+| 29/12/2026 | Samira | Q2 | Tested the consolidated R appendix, verified reproducibility of all reported numerical results and generated the final output files and session information. | `code/Q2_appendix.R`, `outputs/q2 appendix/` |
 
 ## Instructions
 
