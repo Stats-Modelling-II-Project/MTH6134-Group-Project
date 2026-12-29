@@ -666,6 +666,26 @@ Final model selection and report conclusions remain subject to joint review and 
 
 ---
 
+### Q2 – Final model specification and sensitivity analysis
+
+**Date:** 29/12/2026
+
+**Contributors:** Samira (extending Abel's model validation)
+
+**Decision:** Retain the additive Poisson regression model (M3), including match location and a linear opponent rank term on the log scale, as the primary model.
+
+**Reasoning:** Although the quadratic model achieved a slightly lower AIC using all 46 matches (131.98 compared with 133.43), BIC favoured the linear model, and the likelihood ratio test did not provide sufficient evidence for the additional quadratic term at the 5% significance level (p = 0.0633).
+
+**Further investigation:** Following the identification of the eight-goal home match against the 24th-ranked opponent as an influential observation, both model specifications were refitted excluding this match for sensitivity analysis.
+
+**Results:** After exclusion, both AIC and BIC favoured the linear model. The likelihood ratio test p-value increased to 0.4596, indicating substantially weaker evidence for including the quadratic term.
+
+**Final justification:** The apparent non-linearity was sensitive to the influential observation. Given the limited sample size, interpretability and principle of parsimony, the simpler additive model was selected. All 46 observations were retained in the primary analysis, with exclusion used solely for sensitivity analysis.
+
+**Evidence:** `Q2_final_analysis.R`, `Q2_linearity_sensitivity.csv` and `Q2_linearity_LRT.csv`.
+
+---
+
 # 4. Question 3 – Goals Conceded
 
 **Research question:** How are match location and opponent strength associated with the number of goals conceded by Ashford United?
