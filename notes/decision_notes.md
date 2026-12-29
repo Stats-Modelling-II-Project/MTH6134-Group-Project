@@ -335,7 +335,7 @@ Retain M3 as the preferred preliminary candidate and conduct formal model compar
 
 ---
 
-## Decision 3.6 – Model Comparison and Preliminary Selection
+## Decision 3.6 – Model Comparison and Initial Selection
 
 **Date:** 09/12/2026  
 **Contributor:** Samira
