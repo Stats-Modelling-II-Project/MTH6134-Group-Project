@@ -386,7 +386,7 @@ Final selection remains subject to dispersion checks, residual diagnostics and s
 
 ---
 
-## Decision 3.7 – Preliminary Model Interpretation
+## Decision 3.7 – Initial Model Interpretation
 
 **Date:** 09/12/2026  
 **Contributor:** Samira
