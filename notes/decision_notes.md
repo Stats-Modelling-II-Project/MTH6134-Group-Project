@@ -3,71 +3,717 @@
 
 ## Purpose
 
-This document records the decisions made throughout the MTH6134 group project, including statistical justifications, alternatives considered, evaluation, supporting evidence and final conclusions.
+This document records the analytical and organisational decisions made throughout the MTH6134 group project, including statistical justifications, alternatives considered, evaluation and supporting evidence.
 
-The document will be updated throughout the project to maintain a transparent record of the development of each analysis.
-
----
-
-## 1. General Project Decisions
-
-| Decision | Date | Contributor(s) | Decision | Justification | Alternatives considered | Evaluation and findings | Final decision / status | Supporting evidence |
-|---|---|---|---|---|---|---|---|---|
-| 1.1 | 09/12/2026 | All group members | Select three research questions investigating player injuries, goals scored and goals conceded. | The questions investigate distinct but complementary aspects of football performance: player availability, attacking performance and defensive performance. They can be investigated using the available datasets and statistical methods covered in the module. | Not documented. | All three questions provide opportunities for statistical modelling and interpretation. | Retain all three research questions. | Project brief and data brief. |
-| 1.2 | 09/12/2026 | All group members | Allocate Q1 to Ned, Q2 to Samira and Abel, and Q3 to Mahi and Rohit. All members will contribute to the final report. | Allows individual responsibility while supporting collaboration, statistical interpretation and report preparation. | Not documented. | Responsibilities allocated across all five members. | Proceed with the agreed allocation. | Who-did-what document. |
-| 1.3 | 09/12/2026 | All group members | Use GitHub as the shared workspace and RStudio for statistical analysis. Maintain individual R scripts and organise outputs into shared folders by output type. | Supports collaboration, version control, reproducibility and documentation of individual contributions. | Not documented. | Repository organised into Data, Code, Outputs, Notes and Reports folders. | Maintain one shared repository throughout the project. | GitHub repository and README. |
+It will be updated throughout the project to maintain a transparent record of how each analysis developed.
 
 ---
 
-## 2. Question 1 – Player Injuries
+# 1. General Project Decisions
+
+## Decision 1.1 – Research Question Selection
+
+**Date:** 09/12/2026  
+**Contributors:** All group members
+
+### Decision
+
+Investigate the following three research questions:
+
+1. Which player characteristics are associated with the probability of sustaining an injury during the season?
+2. How are match location and opponent strength associated with the number of goals scored by Ashford United?
+3. How are match location and opponent strength associated with the number of goals conceded by Ashford United?
+
+### Justification
+
+The questions investigate three distinct but complementary aspects of football performance:
+
+- Player availability.
+- Attacking performance.
+- Defensive performance.
+
+Each question can be investigated using the available datasets and statistical methods covered in the module.
+
+### Final Decision
+
+Retain all three research questions.
+
+---
+
+## Decision 1.2 – Allocation of Responsibilities
+
+**Date:** 09/12/2026  
+**Contributors:** All group members
+
+### Decision
+
+Allocate responsibilities as follows:
+
+- **Question 1:** Ned
+- **Question 2:** Samira and Abel
+- **Question 3:** Mahi and Rohit
+
+All members will contribute to the preparation, review and completion of the final group report.
+
+### Justification
+
+This allocation allows members to take responsibility for specific analyses while collaborating on statistical interpretation and report preparation.
+
+### Final Decision
+
+Proceed with the agreed allocation.
+
+---
+
+## Decision 1.3 – Shared Workspace and Reproducibility
+
+**Date:** 09/12/2026  
+**Contributors:** All group members
+
+### Decision
+
+Use GitHub as the shared workspace and RStudio for statistical analysis.
+
+Organise the repository into the following folders:
+
+- Data
+- Code
+- Outputs
+- Notes
+- Reports
+
+Each member will maintain their own R script, while analytical outputs will be organised into shared folders according to output type.
+
+### Justification
+
+This structure supports:
+
+- Collaboration.
+- Version control.
+- Reproducibility.
+- Documentation of individual contributions.
+- Accessibility of analytical outputs.
+
+### Final Decision
+
+Maintain one shared GitHub repository throughout the project.
+
+---
+
+# 2. Question 1 – Player Injuries
 
 **Research question:** Which player characteristics are associated with the probability of sustaining an injury during the season?
 
-**Contributor:** Ned
-
+**Contributor:** Ned  
 **Dataset:** `league_players.csv`
 
-| Decision ID | Date | Contributor(s) | Decision | Justification | Alternatives considered | Evaluation and findings | Final decision / status | Supporting evidence |
-|---|---|---|---|---|---|---|---|---|
-| 2.1 | 09/12/2026 | Ned | Investigate binomial logistic regression as the initial modelling approach. Potential predictors include age, position, training load, previous injuries, BMI and minutes played. | The response variable, `injured`, is binary. Logistic regression provides an appropriate framework for investigating associations between player characteristics and injury probability. | Alternative model specifications, including mixed-effects logistic regression to account for clustering by club. | Pending exploratory analysis, model fitting, comparison and diagnostic assessment. | Initial modelling approach agreed. Final model pending. | To be added. |
+## Decision 2.1 – Initial Model Choice
+
+**Date:** 09/12/2026  
+**Contributor:** Ned
+
+### Decision
+
+Investigate binomial logistic regression as the initial modelling approach.
+
+**Response variable:** `injured`
+
+**Potential explanatory variables:**
+
+- Age.
+- Position.
+- Training load.
+- Previous injuries.
+- BMI.
+- Minutes played.
+
+### Justification
+
+The response variable is binary, indicating whether a player sustained an injury during the season. Logistic regression provides an appropriate framework for investigating associations between player characteristics and injury probability.
+
+### Alternatives Considered
+
+Mixed-effects logistic regression may be considered to account for clustering by club if supported by the analysis.
+
+### Evaluation
+
+Pending exploratory analysis, model fitting, model comparison and diagnostic assessment.
+
+### Final Decision
+
+Proceed with logistic regression as the initial modelling approach. Final model selection remains pending.
 
 ---
 
-## 3. Question 2 – Goals Scored
+# 3. Question 2 – Goals Scored
 
 **Research question:** How are match location and opponent strength associated with the number of goals scored by Ashford United?
 
-**Contributors:** Samira and Abel
-
+**Contributors:** Samira and Abel  
 **Dataset:** `ashford_matches.csv`
 
-| Decision ID | Date | Contributor(s) | Decision | Justification | Alternatives considered | Evaluation and findings | Final decision / status | Supporting evidence |
-|---|---|---|---|---|---|---|---|---|
-| 3.1 | 09/12/2026 | Samira and Abel | Investigate Poisson regression using `goals_scored` as the response and `home_away` and `opponent_rank` as explanatory variables. | Goals scored is a non-negative integer count variable, making Poisson regression an appropriate initial modelling framework. | Alternative count regression models if Poisson assumptions are not satisfied. | Model suitability to be assessed through model fitting, comparison and diagnostics. | Proceed with Poisson regression as the initial approach. | `ashford_matches.csv` |
-| 3.2 | 09/12/2026 | Samira | Retain goals scored as a count response, code match location as a factor with Away as the reference category, and treat opponent rank as numerical. | Away provides a meaningful baseline for interpreting home advantage. Numerical rank provides a parsimonious specification given the sample size of 46 matches. | Home as the reference category; opponent rank as a categorical variable. | Variable types, missing values, valid goal counts and opponent rankings were checked. The numerical specification of rank requires subsequent assessment. | Retain the proposed variable coding for initial analysis. | `Q2_Samira_goals_scored.R` |
-| 3.3 | 09/12/2026 | Samira | Examine overall descriptive statistics, scoring by match location, goal frequencies and Spearman correlation with opponent rank. | Provides an initial understanding of the response distribution, potential home advantage, dispersion and associations with opponent strength. | Not documented. | Across 46 matches, mean goals = 1.304 and variance = 1.994, suggesting potential overdispersion. Mean home goals = 1.739; mean away goals = 0.870. Spearman correlation = 0.289. One unusual eight-goal observation was identified. | Retain both predictors and the eight-goal observation. Investigate dispersion and influence after model fitting. | `Q2_overall_summary.csv`<br>`Q2_home_away_summary.csv`<br>`Q2_goal_frequency.csv`<br>`Q2_opponent_rank_summary.csv` |
-| 3.4 | 09/12/2026 | Samira | Produce four exploratory visualisations: goal frequency, goals by location, goals against opponent rank and location-specific Poisson regression curves. | Visualisations help identify distributional patterns, variability, unusual observations and potential interactions. | Additive versus interaction model specifications. | Approximately 87% of matches involved zero to two goals. Median home goals = 2; median away goals = 1. Exploratory curves suggested a positive association with opponent rank and a potential interaction. Observation 8 was an 8–0 home victory against the opponent ranked 24th, with no evidence of a recording error. | Compare additive and interaction models. Retain the unusual observation for initial modelling and assess its influence subsequently. | `Q2_goals_scored_distribution.png`<br>`Q2_goals_scored_home_away.png`<br>`Q2_goals_scored_opponent_rank.png`<br>`Q2_goals_rank_by_location.png` |
-| 3.5 | 09/12/2026 | Samira | Fit five candidate Poisson regression models with a log link: M0 (intercept only), M1 (location), M2 (rank), M3 (location + rank), M4 (location × rank). | The baseline and single-predictor models allow assessment of individual associations. The additive model adjusts for both predictors, while the interaction model investigates whether the rank association differs by location. | Negative binomial regression, quasi-Poisson regression and alternative functional forms for opponent rank if required. | AIC: M0 = 144.49; M1 = 139.70; M2 = 138.23; M3 = 133.43; M4 = 135.07. In M3, location p = 0.01137 and rank p = 0.00507. Expected home goals were approximately twice away goals. A one-position increase in rank was associated with 5.59% higher expected goals. M4 interaction p = 0.547. M3 residual deviance ratio = 1.158. | Retain M3 as the preferred preliminary candidate and conduct formal model comparison. | `Q2_Samira_goals_scored.R`<br>`Q2_candidate_model_coefficients.csv` |
-| 3.6 | 09/12/2026 | Samira | Compare candidate models using AIC, BIC and likelihood ratio tests between nested models. | AIC and BIC balance model fit against complexity. Likelihood ratio tests assess whether additional terms significantly improve model fit under the Poisson assumptions. | M0, M1, M2, M3 and M4. | M3 achieved the lowest AIC (133.4326) and BIC (138.9186). Adding rank to M1 improved fit (p = 0.00405); adding location to M2 improved fit (p = 0.00914). M3 improved fit relative to M0 (p = 0.000537). M4 had a Delta AIC of 1.639 but higher BIC, and its interaction did not significantly improve fit (LRT p = 0.54793). | Select M3 as the preferred preliminary model. Final selection remains subject to diagnostic and sensitivity assessment. | `Q2_model_comparison.csv`<br>`Q2_likelihood_ratio_tests.csv`<br>`Q2_model_AIC_comparison.png` |
-| 3.7 | 09/12/2026 | Samira | Interpret M3 using exponentiated coefficients, percentage changes, 95% Wald confidence intervals and predicted mean goals. Produce coefficient and prediction plots. | Exponentiated coefficients provide interpretable expected goal ratios. Confidence intervals quantify uncertainty, while predictions communicate practical implications. | Reporting only log-scale coefficients or p-values. | Home-to-away expected goal ratio = 2.000 (95% CI: 1.169–3.421; p = 0.01137). Rank ratio = 1.056 (95% CI: 1.016–1.097; p = 0.00507), corresponding to a 5.59% increase per rank position. Predicted home goals increased from 0.86 to 3.00 between the strongest and weakest opponents; away goals increased from 0.43 to 1.50. Both coefficient intervals excluded 1 under preliminary Poisson assumptions. | Retain interpretation tables and both plots. Prioritise the prediction plot for potential inclusion in the report. Conclusions remain subject to validation by Abel. | `Q2_preliminary_coefficient_interpretation.csv`<br>`Q2_preliminary_model_predictions.csv`<br>`Q2_preliminary_selected_predictions.csv`<br>`Q2_preliminary_coefficient_plot.png`<br>`Q2_preliminary_prediction_plot.png` |
-| 3.8 | 09/12/2026 | Samira | Hand over M3 and the preliminary analysis to Abel for independent diagnostic and sensitivity assessment. | Model selection criteria alone do not establish model adequacy. Potential overdispersion, the eight-goal observation and possible dependence between fixtures require further investigation. | Accept M3 without validation; immediately exclude the eight-goal observation; immediately replace Poisson regression with another count model. | Exploratory analysis, candidate model fitting, formal model comparison and preliminary interpretation completed. Further diagnostic evidence is required before confirming conclusions. | Preliminary analysis complete. Proceed with independent model validation. | `Q2_Samira_goals_scored.R`<br>`Q2_model_comparison.csv`<br>`Q2_likelihood_ratio_tests.csv`<br>`Q2_preliminary_coefficient_interpretation.csv`<br>`Q2_preliminary_prediction_plot.png`<br>`Q2_handover.md` |
-| 3.9 | 20/12/2026 | Abel (with AI assistance) | Validate M3 using dispersion, residual, influence, rank-shape, sensitivity and exploratory dependence checks. | Assess whether the preferred preliminary model is statistically adequate and whether conclusions are sensitive to unusual observations or model assumptions. | Quadratic rank specification; exclusion of the eight-goal observation for sensitivity analysis; negative binomial regression; random-intercept model. | Pearson dispersion ratio = 0.990 (approx. p = 0.489); residual deviance ratio = 1.158 (approx. p = 0.221), providing no clear evidence of overdispersion. Quadratic rank term improved deviance by 3.449 on 1 df (p = 0.063), warranting caution at rank extremes. The 8–0 match had Cook's distance = 0.639 and leverage = 0.162 and was the only observation exceeding the 4/46 Cook's distance screening threshold. With all matches, home ratio = 2.000 (95% CI: 1.169–3.421) and rank ratio = 1.056 (1.016–1.097). Without this match, home ratio = 1.706 (0.975–2.984) and rank ratio = 1.034 (0.993–1.077). Both intervals then included 1. Using rank as a proxy for opponent identity gave 23 residual pairs, with correlation = 0.337 (95% CI: −0.087 to 0.658). This does not establish independence. The random-intercept model was not fitted because `glmmTMB` was unavailable. The Pearson check did not trigger a negative binomial fit. | Provisionally retain M3 and the eight-goal observation in the main analysis. Report sensitivity and limitations. Final agreement between Samira and Abel remains pending. | `code/Q2_abel_goals_scored.R`<br>Q2 files in `outputs/diagnostic plots/`<br>`outputs/model comparisons/Q2_opponent_rank_linearity_check.csv`<br>`outputs/final figures and tables/Q2_M3_eight_goal_sensitivity_coefficients.csv` |
+## Decision 3.1 – Initial Model Choice
+
+**Date:** 09/12/2026  
+**Contributors:** Samira and Abel
+
+### Decision
+
+Investigate Poisson regression as the initial modelling approach.
+
+**Response variable:**
+
+- `goals_scored`
+
+**Explanatory variables:**
+
+- `home_away`
+- `opponent_rank`
+
+### Justification
+
+Goals scored is a non-negative integer count variable. Poisson regression provides an appropriate starting point for investigating its association with match location and opponent strength.
+
+### Alternatives Considered
+
+Alternative count regression models may be considered if diagnostic assessment indicates that Poisson regression is unsuitable.
+
+### Final Decision
+
+Proceed with Poisson regression, subject to model comparison and diagnostic assessment.
 
 ---
 
-## 4. Question 3 – Goals Conceded
+## Decision 3.2 – Data Preparation and Variable Coding
+
+**Date:** 09/12/2026  
+**Contributor:** Samira
+
+### Decision
+
+- Retain `goals_scored` as the count response.
+- Convert `home_away` into a categorical factor.
+- Use Away as the reference category.
+- Initially treat `opponent_rank` as numerical.
+
+### Justification
+
+Using Away as the reference category allows home advantage to be interpreted relative to away matches.
+
+Treating opponent rank as numerical provides a parsimonious modelling approach given the limited sample size of 46 matches.
+
+### Alternatives Considered
+
+- Using Home as the reference category.
+- Treating opponent rank as a categorical variable.
+
+### Evaluation
+
+Variable types, missing values, valid goal counts and opponent rankings were checked during data preparation.
+
+The suitability of treating opponent rank as numerical will be assessed during subsequent analysis.
+
+### Final Decision
+
+Retain the proposed variable coding for exploratory analysis and initial candidate models.
+
+### Supporting Evidence
+
+- `Q2_Samira_goals_scored.R`
+
+---
+
+## Decision 3.3 – Exploratory Statistical Analysis
+
+**Date:** 09/12/2026  
+**Contributor:** Samira
+
+### Decision
+
+Examine:
+
+- Overall scoring performance.
+- Descriptive statistics by match location.
+- Frequency distribution of goals scored.
+- Association between opponent rank and goals scored.
+- Preliminary evidence of overdispersion.
+
+Use Spearman correlation to investigate the monotonic association between opponent rank and goals scored.
+
+### Justification
+
+Exploratory statistics provide an initial understanding of the response distribution, potential home advantage and the association between opponent strength and attacking performance.
+
+Comparing the mean and variance provides a preliminary indication of potential overdispersion.
+
+### Evaluation and Findings
+
+- Number of matches: 46.
+- Mean goals scored: 1.304.
+- Variance of goals scored: 1.994.
+- Mean home goals: 1.739.
+- Mean away goals: 0.870.
+- Spearman correlation: 0.289.
+
+The variance exceeded the mean, suggesting potential overdispersion.
+
+Average home goals were approximately twice average away goals, indicating a potential home advantage.
+
+The Spearman correlation suggested a weak positive monotonic association between opponent rank and goals scored.
+
+One unusual observation involving eight goals scored was identified.
+
+### Final Decision
+
+- Retain match location and opponent rank as candidate explanatory variables.
+- Retain the eight-goal observation for initial modelling.
+- Investigate overdispersion and observation influence during model diagnostics.
+
+### Supporting Evidence
+
+- `Q2_overall_summary.csv`
+- `Q2_home_away_summary.csv`
+- `Q2_goal_frequency.csv`
+- `Q2_opponent_rank_summary.csv`
+
+---
+
+## Decision 3.4 – Exploratory Visualisations
+
+**Date:** 09/12/2026  
+**Contributor:** Samira
+
+### Decision
+
+Produce four exploratory visualisations:
+
+1. Frequency distribution of goals scored.
+2. Boxplot of goals scored by match location, including individual observations.
+3. Scatterplot of goals scored against opponent rank with an exploratory Poisson regression curve.
+4. Location-specific Poisson regression curves.
+
+### Justification
+
+Visual exploration complements descriptive statistics and helps identify:
+
+- Distributional patterns.
+- Differences between home and away performance.
+- Unusual observations.
+- Potential relationships and interactions.
+
+### Evaluation and Findings
+
+- The distribution of goals scored was positively skewed.
+- Approximately 87% of matches involved between zero and two goals.
+- Median home goals were 2, compared with 1 for away matches.
+- Home scoring performance exhibited greater overall variability.
+- Exploratory regression curves indicated a positive association between opponent rank and goals scored.
+- Location-specific curves suggested a potential interaction between match location and opponent rank.
+
+Observation 8 was identified as an 8–0 home victory against the opponent ranked 24th.
+
+Although unusual, there was no evidence that the observation was erroneous.
+
+### Final Decision
+
+Compare additive and interaction Poisson regression models.
+
+Retain the eight-goal observation for initial modelling and assess its influence through diagnostic and sensitivity analyses.
+
+### Supporting Evidence
+
+- `Q2_goals_scored_distribution.png`
+- `Q2_goals_scored_home_away.png`
+- `Q2_goals_scored_opponent_rank.png`
+- `Q2_goals_rank_by_location.png`
+
+---
+
+## Decision 3.5 – Candidate Model Specifications
+
+**Date:** 09/12/2026  
+**Contributor:** Samira
+
+### Decision
+
+Fit five candidate Poisson regression models using a log link function:
+
+- **M0:** Intercept-only model.
+- **M1:** Match location only.
+- **M2:** Opponent rank only.
+- **M3:** Match location and opponent rank.
+- **M4:** Match location, opponent rank and their interaction.
+
+### Justification
+
+- M0 provides a baseline for comparison.
+- M1 and M2 investigate each explanatory variable separately.
+- M3 allows both explanatory variables to be considered simultaneously.
+- M4 investigates whether the association between opponent rank and goals scored differs between home and away matches.
+
+### Alternatives Considered
+
+- Negative binomial regression.
+- Quasi-Poisson regression.
+- Alternative functional forms for opponent rank.
+
+These alternatives may be investigated if supported by subsequent diagnostic assessment.
+
+### Evaluation and Findings
+
+All five models were fitted using 46 match observations.
+
+**AIC results:**
+
+- M0: 144.49
+- M1: 139.70
+- M2: 138.23
+- M3: 133.43
+- M4: 135.07
+
+M3 achieved the lowest AIC.
+
+Under the initial Poisson assumptions:
+
+- Match location was statistically significant (p = 0.01137).
+- Opponent rank was statistically significant (p = 0.00507).
+- Expected home goals were approximately twice expected away goals, holding opponent rank constant.
+- A one-position increase in opponent rank was associated with approximately 5.59% higher expected goals, holding location constant.
+- The interaction term in M4 was not statistically significant (p = 0.547).
+
+The residual deviance-to-degrees-of-freedom ratio for M3 was approximately 1.158.
+
+### Final Decision
+
+Retain M3 as the preferred preliminary candidate and conduct formal model comparison before diagnostic assessment.
+
+### Supporting Evidence
+
+- `Q2_Samira_goals_scored.R`
+- `Q2_candidate_model_coefficients.csv`
+
+---
+
+## Decision 3.6 – Model Comparison and Preliminary Selection
+
+**Date:** 09/12/2026  
+**Contributor:** Samira
+
+### Decision
+
+Compare the five candidate models using:
+
+- Akaike Information Criterion (AIC).
+- Bayesian Information Criterion (BIC).
+- Likelihood ratio tests between nested models.
+
+### Justification
+
+AIC and BIC assess the balance between model fit and complexity.
+
+Likelihood ratio tests assess whether additional explanatory terms significantly improve model fit under the assumed Poisson framework.
+
+Using these criteria together supports a transparent and statistically justified model selection process.
+
+### Evaluation and Findings
+
+M3 achieved the lowest:
+
+- AIC: 133.4326.
+- BIC: 138.9186.
+
+Likelihood ratio tests indicated:
+
+- Adding opponent rank to M1 significantly improved fit (p = 0.00405).
+- Adding match location to M2 significantly improved fit (p = 0.00914).
+- M3 significantly improved fit relative to M0 (p = 0.000537).
+- Adding an interaction to M3 did not significantly improve fit (p = 0.54793).
+
+Although M4 had a Delta AIC of 1.639, indicating relatively similar support under AIC, it had a higher BIC and insufficient statistical evidence supporting the interaction.
+
+### Final Decision
+
+Select M3, the additive Poisson regression model, as the preferred preliminary model because it:
+
+- Achieves the lowest AIC and BIC.
+- Retains both relevant explanatory variables.
+- Avoids unnecessary model complexity.
+
+Final selection remains subject to dispersion checks, residual diagnostics and sensitivity analysis.
+
+### Supporting Evidence
+
+- `Q2_model_comparison.csv`
+- `Q2_likelihood_ratio_tests.csv`
+- `Q2_model_AIC_comparison.png`
+
+---
+
+## Decision 3.7 – Preliminary Model Interpretation
+
+**Date:** 09/12/2026  
+**Contributor:** Samira
+
+### Decision
+
+Interpret M3 using:
+
+- Exponentiated regression coefficients.
+- Percentage changes in expected goals.
+- 95% Wald confidence intervals.
+- Model-based predictions.
+- Coefficient and prediction plots.
+
+### Justification
+
+Poisson regression coefficients are estimated on the log scale. Exponentiating coefficients allows interpretation as expected goal ratios.
+
+Confidence intervals quantify uncertainty, while predictions communicate the practical implications of the fitted model.
+
+### Alternatives Considered
+
+Reporting only log-scale coefficients or p-values was considered less interpretable and insufficient for communicating effect sizes and uncertainty.
+
+### Evaluation and Findings
+
+**Match location:**
+
+- Expected goal ratio: 2.000.
+- 95% confidence interval: 1.169–3.421.
+- p-value: 0.01137.
+- Percentage change: 100% higher expected goals at home, holding opponent rank constant.
+
+**Opponent rank:**
+
+- Expected goal ratio: 1.056.
+- 95% confidence interval: 1.016–1.097.
+- p-value: 0.00507.
+- Percentage change: approximately 5.59% higher expected goals per one-position increase in opponent rank, holding match location constant.
+
+**Model-based predictions:**
+
+- Expected home goals increased from 0.86 against the strongest opponent to 3.00 against the weakest opponent.
+- Expected away goals increased from 0.43 to 1.50.
+- Both coefficient confidence intervals excluded one under the preliminary Poisson assumptions.
+
+The prediction plot communicated estimated associations, observed outcomes and uncertainty, while highlighting the unusual eight-goal observation.
+
+### Final Decision
+
+Retain the coefficient interpretation table, prediction tables and both graphs as preliminary analytical outputs.
+
+Prioritise the model-based prediction plot for potential inclusion in the final report.
+
+All estimates and conclusions remain subject to diagnostic and sensitivity assessment by Abel.
+
+### Supporting Evidence
+
+- `Q2_preliminary_coefficient_interpretation.csv`
+- `Q2_preliminary_model_predictions.csv`
+- `Q2_preliminary_selected_predictions.csv`
+- `Q2_preliminary_coefficient_plot.png`
+- `Q2_preliminary_prediction_plot.png`
+
+---
+
+## Decision 3.8 – Preliminary Analysis Handover
+
+**Date:** 09/12/2026  
+**Contributor:** Samira
+
+### Decision
+
+Retain M3 as the preferred preliminary model and hand over the analysis to Abel for independent diagnostic and sensitivity assessment.
+
+### Justification
+
+Although M3 achieved the lowest AIC and BIC, model selection criteria alone do not establish model adequacy.
+
+Further investigation is required regarding:
+
+- Potential overdispersion.
+- Residual behaviour.
+- Influence of the eight-goal observation.
+- Possible dependence between fixtures.
+- Suitability of the numerical opponent rank specification.
+
+### Alternatives Considered
+
+- Accepting M3 without further validation.
+- Immediately excluding the eight-goal observation.
+- Immediately replacing the Poisson model with an alternative count model.
+
+These approaches were not selected because further diagnostic evidence was required.
+
+### Evaluation
+
+The following stages were completed:
+
+- Data preparation.
+- Exploratory statistical analysis.
+- Exploratory visualisations.
+- Candidate model fitting.
+- Formal model comparison.
+- Preliminary statistical interpretation.
+
+### Final Decision
+
+Proceed with independent diagnostic and sensitivity analyses before confirming the final model and statistical conclusions.
+
+**Status:** Preliminary analysis complete; final model validation pending.
+
+### Supporting Evidence
+
+- `Q2_Samira_goals_scored.R`
+- `Q2_model_comparison.csv`
+- `Q2_likelihood_ratio_tests.csv`
+- `Q2_preliminary_coefficient_interpretation.csv`
+- `Q2_preliminary_prediction_plot.png`
+- `Q2_handover.md`
+
+---
+
+## Decision 3.9 – Model Validation and Sensitivity Analysis
+
+**Date:** 20/12/2026  
+**Contributor:** Abel (with AI assistance)
+
+### Decision
+
+Assess the additive Poisson regression model M3 using:
+
+- Dispersion checks.
+- Residual diagnostics.
+- Influence diagnostics.
+- Opponent rank functional-form assessment.
+- Sensitivity analysis.
+- Exploratory dependence assessment.
+
+### Justification
+
+The preferred preliminary model requires diagnostic assessment to establish its suitability and determine whether statistical conclusions are sensitive to unusual observations or model assumptions.
+
+### Evaluation and Findings
+
+#### Dispersion Assessment
+
+- Pearson dispersion ratio: 0.990.
+- Approximate p-value: 0.489.
+- Residual deviance ratio: 1.158.
+- Approximate p-value: 0.221.
+
+These checks provided no clear evidence of overdispersion.
+
+The Pearson dispersion check did not trigger a negative binomial model fit.
+
+#### Opponent Rank Functional Form
+
+Adding a quadratic opponent rank term improved deviance by 3.449 on one degree of freedom (p = 0.063).
+
+The relationship between opponent rank and goals scored warrants caution at the extremes.
+
+#### Influence Diagnostics
+
+The 8–0 home victory against the opponent ranked 24th had:
+
+- Cook's distance: 0.639.
+- Leverage: 0.162.
+
+It was the only observation exceeding the Cook's distance screening threshold of 4/46.
+
+#### Sensitivity Analysis
+
+**Including all matches:**
+
+- Home goal ratio: 2.000 (95% CI: 1.169–3.421).
+- Opponent rank ratio: 1.056 (95% CI: 1.016–1.097).
+
+**Excluding the eight-goal observation:**
+
+- Home goal ratio: 1.706 (95% CI: 0.975–2.984).
+- Opponent rank ratio: 1.034 (95% CI: 0.993–1.077).
+
+Both confidence intervals included one after excluding the observation.
+
+The observation therefore materially affects the strength of the statistical evidence.
+
+#### Dependence Assessment
+
+The dataset does not contain opponent names.
+
+Using opponent rank as a proxy produced 23 home and away residual pairs.
+
+- Exploratory residual correlation: 0.337.
+- 95% confidence interval: −0.087 to 0.658.
+
+This exploratory assessment cannot establish independence between fixtures.
+
+The optional random-intercept model was not fitted because the `glmmTMB` package was unavailable.
+
+### Recommendation
+
+- Provisionally retain M3.
+- Retain the eight-goal observation in the main analysis.
+- Report the sensitivity of the estimated associations to this observation.
+- Acknowledge limitations concerning the opponent rank relationship and potential dependence between fixtures.
+
+### Final Decision
+
+Final model selection and report conclusions remain subject to joint review and agreement between Samira and Abel.
+
+### Supporting Evidence
+
+- `code/Q2_abel_goals_scored.R`
+- Q2 files in `outputs/diagnostic plots/`
+- `outputs/model comparisons/Q2_opponent_rank_linearity_check.csv`
+- `outputs/final figures and tables/Q2_M3_eight_goal_sensitivity_coefficients.csv`
+
+---
+
+# 4. Question 3 – Goals Conceded
 
 **Research question:** How are match location and opponent strength associated with the number of goals conceded by Ashford United?
 
-**Contributors:** Mahi and Rohit
-
+**Contributors:** Mahi and Rohit  
 **Dataset:** `ashford_matches.csv`
 
-| Decision ID | Date | Contributor(s) | Decision | Justification | Alternatives considered | Evaluation and findings | Final decision / status | Supporting evidence |
-|---|---|---|---|---|---|---|---|---|
-| 4.1 | 09/12/2026 | Mahi and Rohit | Investigate Poisson regression using `goals_conceded` as the response and `home_away` and `opponent_rank` as explanatory variables. | Goals conceded is a non-negative integer count variable. Poisson regression provides an appropriate initial framework for investigating associations between defensive performance, match location and opponent strength. | Alternative count regression models if diagnostic assessment indicates that Poisson regression is unsuitable. | Pending model fitting, comparison and diagnostic assessment. | Initial modelling approach agreed. Final model pending. | To be added. |
+## Decision 4.1 – Initial Model Choice
+
+**Date:** 09/12/2026  
+**Contributors:** Mahi and Rohit
+
+### Decision
+
+Investigate Poisson regression as the initial modelling approach.
+
+**Response variable:**
+
+- `goals_conceded`
+
+**Explanatory variables:**
+
+- `home_away`
+- `opponent_rank`
+
+### Justification
+
+Goals conceded is a non-negative integer count variable.
+
+Poisson regression provides an appropriate starting point for investigating associations between defensive performance, match location and opponent strength.
+
+### Alternatives Considered
+
+Alternative count regression models may be considered if diagnostic assessment indicates that Poisson regression is unsuitable.
+
+### Evaluation
+
+Pending model fitting, model comparison and diagnostic assessment.
+
+### Final Decision
+
+Proceed with Poisson regression as the initial modelling approach. Final model selection remains pending.
 
 ---
 
-*This document is a record of decisions and should be updated whenever a new decision is made. Individual contributions should also be recorded separately in the who-did-what document.*
+*This document is a running record of analytical decisions. All group members should update the relevant sections as the project progresses. Individual contributions should also be documented separately in the who-did-what file.*
 
