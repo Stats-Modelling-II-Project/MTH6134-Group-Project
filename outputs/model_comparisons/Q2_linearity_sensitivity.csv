@@ -1,5 +1,0 @@
-"Dataset","Model","Observations","AIC","BIC","Residual_Deviance"
-"All matches","Linear",46,133.432634173547,138.918558363015,49.7845049750159
-"All matches","Quadratic",46,131.983796610129,139.298362196086,46.3356674115977
-"Excluding eight-goal match","Linear",45,122.096686774028,127.516674243339,42.3866987141097
-"Excluding eight-goal match","Quadratic",45,123.549718228141,130.776368187222,41.8397301682221
