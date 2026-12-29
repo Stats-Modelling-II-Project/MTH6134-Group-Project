@@ -27,6 +27,12 @@ record whenever they complete a meaningful task.
 | 29/12/2026 | Samira | Q2 | Compared linear and quadratic Poisson models using AIC, BIC and likelihood ratio tests, both with and without the influential observation. Generated additional model comparison tables and evaluated the results. | `Q2_linearity_sensitivity.csv`, `Q2_linearity_LRT.csv` |
 | 29/12/2026 | Samira and Abel | Q2 | Jointly reviewed the complete statistical analysis and agreed to retain the additive Poisson regression model (M3) using all 46 matches. Agreed on the interpretation of findings, sensitivity analysis and statistical limitations. | `Q2_final_analysis.R`, Decision 3.10 |
 | 29/12/2026 | Samira | Q2 | Updated the decision-notes document to record the extended sensitivity analysis, final model selection, statistical justification, limitations and joint agreement. | `decision-notes.md` – Decision 3.10 |
+| 29/12/2026 | Samira | Q2 | Generated the final coefficient interpretation table, including regression estimates, expected goal ratios, percentage changes, 95% confidence intervals and p-values. | `Q2_final_coefficient_interpretation.csv` |
+| 29/12/2026 | Samira | Q2 | Generated 48 final model predictions with 95% confidence intervals and extracted representative predictions for five selected opponent rankings. | `Q2_final_model_predictions.csv`, `Q2_final_selected_predictions.csv` |
+| 29/12/2026 | Samira | Q2 | Produced a report-ready prediction figure displaying observed goals, fitted mean goals, match location and confidence intervals. Exported the figure in PNG and PDF formats. | `Q2_final_prediction_plot.png`, `Q2_final_prediction_plot.pdf` |
+| 29/12/2026 | Samira | Q2 | Reproduced and consolidated Abel's earlier coefficient sensitivity analysis, comparing estimated associations with and without the influential eight-goal observation. | `Q2_final_sensitivity_analysis.csv` |
+| 29/12/2026 | Samira | Q2 | Reproduced key model diagnostic statistics and generated a consolidated assessment table covering model fit, dispersion, leverage and observation influence. | `Q2_final_model_assessment.csv` |
+| 29/12/2026 | Samira | Q2 | Consolidated final analytical outputs within the final analysis script and documented the decisions concerning final results and presentation. | `Q2_final_analysis.R`, `decision-notes.md` – Decision 3.11 |
 
 ## Instructions
 
