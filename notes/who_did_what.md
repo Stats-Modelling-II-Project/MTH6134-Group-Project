@@ -33,6 +33,11 @@ record whenever they complete a meaningful task.
 | 29/12/2026 | Samira | Q2 | Reproduced and consolidated Abel's earlier coefficient sensitivity analysis, comparing estimated associations with and without the influential eight-goal observation. | `Q2_final_sensitivity_analysis.csv` |
 | 29/12/2026 | Samira | Q2 | Reproduced key model diagnostic statistics and generated a consolidated assessment table covering model fit, dispersion, leverage and observation influence. | `Q2_final_model_assessment.csv` |
 | 29/12/2026 | Samira | Q2 | Consolidated final analytical outputs within the final analysis script and documented the decisions concerning final results and presentation. | `Q2_final_analysis.R`, `decision-notes.md` – Decision 3.11 |
+| 29/12/2026 | Samira | Q2 | Consolidated the final analysis script, including package loading, data validation, automatic directory creation and relative file paths. | `Q2_final_analysis.R` |
+| 29/12/2026 | Samira | Q2 | Implemented automated reproducibility checks covering model convergence, sample sizes, output dimensions, file existence and key numerical results. | `Q2_final_analysis.R` |
+| 29/12/2026 | Samira | Q2 | Conducted a clean-session reproducibility check, resolved the working directory issue and successfully reproduced the final statistical results, tables and prediction figure. | `Q2_final_analysis.R`, successful console output |
+| 29/12/2026 | Samira | Q2 | Added R session and package information recording to support reproducibility. | `Q2_session_info.txt` |
+| 29/12/2026 | Samira | Q2 | Documented the final code consolidation and successful reproducibility checks in the group decision notes. | `decision-notes.md` – Decision 3.12 |
 
 ## Instructions
 
