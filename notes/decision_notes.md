@@ -95,9 +95,9 @@ Maintain one shared GitHub repository throughout the project.
 **Contributor:** Ned  
 **Dataset:** `league_players.csv`
 
-## Decision 2.1 – Initial Model Choice
+## Decision 2.1 
 
-**Date:** 09/12/2026  
+**Date:** 
 **Contributor:** Ned
 
 ---
@@ -716,9 +716,9 @@ The final model was selected based on model comparison, diagnostic assessment, s
 **Contributors:** Mahi and Rohit  
 **Dataset:** `ashford_matches.csv`
 
-## Decision 4.1 – Initial Model Choice
+## Decision 4.1 – 
 
-**Date:** 09/12/2026  
+**Date:** 
 **Contributors:** Mahi and Rohit
 
 ---
