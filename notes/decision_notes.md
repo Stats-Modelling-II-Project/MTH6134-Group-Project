@@ -707,6 +707,114 @@ The final model was selected based on model comparison, diagnostic assessment, s
 
 ---
 
+## Decision 3.11 – Finalisation of Analytical Outputs
+
+**Date:** 29/12/2026  
+**Contributor:** Samira
+
+### Decision
+
+Consolidate the results of the agreed final additive Poisson regression model into a consistent set of final analytical outputs for Question 2.
+
+Prepare:
+
+- A final coefficient interpretation table.
+- A complete model prediction table.
+- A selected model prediction table.
+- A final prediction figure with 95% confidence intervals.
+- A final sensitivity analysis table.
+- A final model assessment summary.
+
+### Justification
+
+The preliminary analysis and subsequent model validation generated multiple analytical outputs. Following agreement on the final model, these results were consolidated to ensure consistency between the selected model, statistical interpretation, visualisations and final report.
+
+### Alternatives Considered
+
+- Retaining the preliminary outputs without further consolidation.
+- Presenting all exploratory and diagnostic outputs in the main report.
+- Reporting only coefficient estimates and p-values.
+
+These approaches were not prioritised because the final report requires clear communication of estimated associations, statistical uncertainty, model adequacy and sensitivity within a limited page allowance.
+
+### Evaluation and Findings
+
+#### Final Coefficient Interpretation
+
+The final additive Poisson regression model produced:
+
+- Home goal ratio: 2.000 (95% CI: 1.169–3.421).
+- Opponent rank goal ratio: 1.056 (95% CI: 1.016–1.097).
+- Home p-value: 0.01137.
+- Opponent rank p-value: 0.00507.
+
+#### Final Model Predictions
+
+Predicted mean goals and pointwise 95% confidence intervals were generated for all 24 opponent rankings under both match locations, producing 48 predictions. Selected predictions were extracted for opponent ranks 1, 6, 12, 18 and 24.
+
+#### Final Prediction Figure
+
+A report-ready figure was produced displaying:
+
+- Observed match outcomes.
+- Predicted mean goals by opponent rank.
+- Separate fitted curves for home and away matches.
+- Pointwise 95% confidence intervals for the estimated mean.
+- The influential eight-goal observation.
+
+The figure was saved in PNG and PDF formats.
+
+#### Final Sensitivity Analysis
+
+Abel's earlier coefficient sensitivity analysis was reproduced and consolidated into the final analysis script.
+
+Excluding observation 8 reduced:
+
+- The home goal ratio from 2.000 to 1.706.
+- The opponent rank goal ratio from 1.056 to 1.034.
+
+Both confidence intervals included one following exclusion of the influential observation.
+
+#### Final Model Assessment
+
+The key diagnostic results were reproduced and summarised:
+
+- Number of observations: 46.
+- AIC: 133.433.
+- BIC: 138.919.
+- Pearson dispersion ratio: 0.990.
+- Residual deviance ratio: 1.158.
+- Pearson goodness-of-fit p-value: 0.489.
+- Deviance goodness-of-fit p-value: 0.221.
+- Maximum Cook's distance: 0.639.
+- Most influential observation: 8.
+
+The results were consistent with the previous model validation.
+
+### Final Decision
+
+- Retain the agreed additive Poisson regression model.
+- Use the final coefficient interpretation and sensitivity analysis tables as the basis for reporting estimated associations and uncertainty.
+- Prioritise the final prediction figure for inclusion in the main report.
+- Retain the remaining analytical outputs in GitHub as supporting evidence.
+- Preserve the original individual analysis scripts and preliminary outputs.
+- Report the sensitivity to observation 8 and potential dependence between fixtures as statistical limitations.
+
+### Supporting Evidence
+
+- `Q2_final_analysis.R`
+- `Q2_final_coefficient_interpretation.csv`
+- `Q2_final_model_predictions.csv`
+- `Q2_final_selected_predictions.csv`
+- `Q2_final_prediction_plot.png`
+- `Q2_final_prediction_plot.pdf`
+- `Q2_final_sensitivity_analysis.csv`
+- `Q2_final_model_assessment.csv`
+
+**Status:** Final analytical outputs completed. Clean-session reproducibility check and final report preparation pending.
+
+---
+
 # 4. Question 3 – Goals Conceded
 
 **Research question:** How are match location and opponent strength associated with the number of goals conceded by Ashford United?
