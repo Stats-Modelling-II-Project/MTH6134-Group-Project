@@ -51,10 +51,6 @@ All members will contribute to the preparation, review and completion of the fin
 
 This allocation allows members to take responsibility for specific analyses while collaborating on statistical interpretation and report preparation.
 
-### Final Decision
-
-Proceed with the agreed allocation.
-
 ---
 
 ## Decision 1.3 – Shared Workspace and Reproducibility
