@@ -881,6 +881,15 @@ All programmed reproducibility checks passed.
 
 ---
 
+### Decision: Consolidation of Question 2 Code
+
+- **Decision:** Consolidate the individual analysis scripts and final analysis into a single reproducible R script for the report appendix.
+- **Reason:** To ensure that all reported numerical results, model comparisons, confidence intervals and figures can be reproduced from the original dataset without unnecessary duplication.
+- **Implementation:** Retain all original scripts in the shared repository and include the consolidated Q2 appendix script in the final report.
+- **Agreed by:** Samira and Abel.
+
+---
+
 # 4. Question 3 – Goals Conceded
 
 **Research question:** How are match location and opponent strength associated with the number of goals conceded by Ashford United?
