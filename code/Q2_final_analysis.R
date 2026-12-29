@@ -497,3 +497,70 @@ write.csv(
 )
 
 capture.output()
+
+
+# FINAL RESIDUAL DIAGNOSTIC FIGURE
+pdf(
+  "outputs/final figures and tables/Q2_final_diagnostic_plot.pdf",
+  width = 7,
+  height = 2.8
+)
+
+par(
+  mfrow = c(1, 2),
+  mar = c(4, 4, 1, 1),
+  cex = 0.85
+)
+
+# Standardised deviance residuals
+std_res <- rstandard(
+  m_linear,
+  type = "deviance"
+)
+
+# Residuals against fitted values
+plot(
+  fitted(m_linear),
+  std_res,
+  xlab = "Fitted values",
+  ylab = "Std. deviance residuals",
+  pch = 19,
+  cex = 0.7
+)
+
+abline(h = 0, lty = 2)
+
+# Normal Q-Q plot
+qqnorm(
+  std_res,
+  main = "",
+  pch = 19,
+  cex = 0.7
+)
+
+qqline(std_res, col = "red")
+
+dev.off()
+
+
+# DESCRIPTIVE STATISTICS BY OPPONENT STRENGTH
+q2_data$rank_group <- cut(
+  q2_data$opponent_rank,
+  breaks = c(0, 8, 16, 24),
+  labels = c("1-8", "9-16", "17-24")
+)
+
+rank_group_stats <- aggregate(
+  goals_scored ~ rank_group + home_away,
+  data = q2_data,
+  FUN = mean
+)
+
+rank_group_overall <- aggregate(
+  goals_scored ~ rank_group,
+  data = q2_data,
+  FUN = mean
+)
+
+print(rank_group_stats)
+print(rank_group_overall)
