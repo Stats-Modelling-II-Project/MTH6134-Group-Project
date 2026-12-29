@@ -123,14 +123,14 @@ print(linearity_sensitivity)
 
 # 5. Save sensitivity analysis results
 dir.create(
-  "outputs/model_comparisons",
+  "outputs/model comparisons",
   recursive = TRUE,
   showWarnings = FALSE
 )
 
 write.csv(
   linearity_sensitivity,
-  "outputs/model_comparisons/Q2_linearity_sensitivity.csv",
+  "outputs/model comparisons/Q2_linearity_sensitivity.csv",
   row.names = FALSE
 )
 
@@ -167,6 +167,6 @@ print(linearity_lrt)
 
 write.csv(
   linearity_lrt,
-  "outputs/model_comparisons/Q2_linearity_LRT.csv",
+  "outputs/model comparisons/Q2_linearity_LRT.csv",
   row.names = FALSE
 )
