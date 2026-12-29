@@ -1,0 +1,17 @@
+"Statistic","Value"
+"Number of observations",46
+"Number of estimated coefficients",3
+"AIC",133.432634173547
+"BIC",138.918558363015
+"Residual deviance",49.7845049750159
+"Residual degrees of freedom",43
+"Pearson chi-squared",42.5875396891198
+"Pearson dispersion ratio",0.990407899746973
+"Pearson goodness-of-fit p-value",0.489068431682146
+"Deviance dispersion ratio",1.15777918546549
+"Deviance goodness-of-fit p-value",0.221428025318307
+"Maximum Cook's distance",0.639255159936979
+"Most influential observation",8
+"Maximum leverage",0.161738690444962
+"Cook's distance screening threshold",0.0869565217391304
+"Observations exceeding Cook's threshold",1
