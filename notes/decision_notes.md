@@ -666,23 +666,129 @@ Final model selection and report conclusions remain subject to joint review and 
 
 ---
 
-### Q2 – Final model specification and sensitivity analysis
+## Decision 3.10 – Final Model Selection and Extended Sensitivity Analysis
 
-**Date:** 29/12/2026
+**Date:** 29/12/2026  
+**Contributors:** Samira and Abel  
+**Additional analysis conducted by:** Samira
 
-**Contributors:** Samira (extending Abel's model validation)
+### Decision
 
-**Decision:** Retain the additive Poisson regression model (M3), including match location and a linear opponent rank term on the log scale, as the primary model.
+Conduct further sensitivity analysis to assess whether the evidence supporting a quadratic opponent rank term is influenced by the eight-goal observation identified during model validation.
 
-**Reasoning:** Although the quadratic model achieved a slightly lower AIC using all 46 matches (131.98 compared with 133.43), BIC favoured the linear model, and the likelihood ratio test did not provide sufficient evidence for the additional quadratic term at the 5% significance level (p = 0.0633).
+Determine the final model specification for Question 2 following joint review of the exploratory analysis, model comparisons, diagnostic assessment and sensitivity analyses.
 
-**Further investigation:** Following the identification of the eight-goal home match against the 24th-ranked opponent as an influential observation, both model specifications were refitted excluding this match for sensitivity analysis.
+### Justification
 
-**Results:** After exclusion, both AIC and BIC favoured the linear model. The likelihood ratio test p-value increased to 0.4596, indicating substantially weaker evidence for including the quadratic term.
+Abel's diagnostic assessment identified potential non-linearity in the relationship between opponent rank and goals scored, alongside an influential observation involving an 8–0 home victory against the opponent ranked 24th.
 
-**Final justification:** The apparent non-linearity was sensitive to the influential observation. Given the limited sample size, interpretability and principle of parsimony, the simpler additive model was selected. All 46 observations were retained in the primary analysis, with exclusion used solely for sensitivity analysis.
+Further investigation was required to determine whether the apparent non-linearity represented a consistent relationship or was sensitive to this individual observation.
 
-**Evidence:** `Q2_final_analysis.R`, `Q2_linearity_sensitivity.csv` and `Q2_linearity_LRT.csv`.
+### Alternatives Considered
+
+- Retaining M3 with a linear opponent rank term on the log scale.
+- Including a quadratic opponent rank term.
+- Excluding the influential eight-goal observation from the primary analysis.
+
+### Evaluation and Findings
+
+#### Model Comparison Using All 46 Matches
+
+| Model | AIC | BIC | Residual Deviance |
+|---|---:|---:|---:|
+| Linear | 133.4326 | 138.9186 | 49.7845 |
+| Quadratic | 131.9838 | 139.2984 | 46.3357 |
+
+The quadratic model achieved a slightly lower AIC, while BIC marginally favoured the simpler linear model.
+
+The likelihood ratio test produced:
+
+- Deviance difference: 3.4488.
+- Degrees of freedom: 1.
+- p-value: 0.0633.
+
+Although the quadratic term improved model fit, there was insufficient statistical evidence to justify its inclusion at the 5% significance level.
+
+#### Extended Sensitivity Analysis
+
+Both model specifications were refitted after temporarily excluding observation 8, corresponding to the eight-goal home match against the opponent ranked 24th.
+
+The reduced dataset contained 45 matches.
+
+| Model | AIC | BIC | Residual Deviance |
+|---|---:|---:|---:|
+| Linear | 122.0967 | 127.5167 | 42.3867 |
+| Quadratic | 123.5497 | 130.7764 | 41.8397 |
+
+Following exclusion of the influential observation, both AIC and BIC favoured the linear model.
+
+The likelihood ratio test produced:
+
+- Deviance difference: 0.5470.
+- Degrees of freedom: 1.
+- p-value: 0.4596.
+
+The evidence supporting the quadratic term weakened considerably following exclusion of the influential observation.
+
+This suggests that the apparent non-linearity was sensitive to the eight-goal match rather than providing strong evidence for a more complex functional form.
+
+AIC and BIC comparisons were conducted between models fitted to the same dataset.
+
+#### Sensitivity of Estimated Associations
+
+Abel's earlier sensitivity analysis demonstrated that excluding the eight-goal observation reduced the estimated associations for both match location and opponent rank.
+
+| Explanatory Variable | All Matches: Ratio (95% CI) | Excluding Observation 8: Ratio (95% CI) |
+|---|---|---|
+| Home vs Away | 2.000 (1.169–3.421) | 1.706 (0.975–2.984) |
+| Opponent rank | 1.056 (1.016–1.097) | 1.034 (0.993–1.077) |
+
+Although both estimated associations remained positive, their confidence intervals included one following exclusion of the influential observation.
+
+The strength of the statistical evidence is therefore sensitive to this observation and should be interpreted with caution.
+
+#### Overall Model Assessment
+
+The combined analysis established that:
+
+- M3 achieved the lowest AIC and BIC among the five original candidate models.
+- Both explanatory variables improved model fit under the Poisson assumptions.
+- There was insufficient evidence supporting an interaction between match location and opponent rank.
+- Diagnostic assessment provided no clear evidence of overdispersion.
+- The evidence supporting a quadratic opponent rank term was weak and sensitive to the influential observation.
+- The eight-goal observation materially affected the strength of the estimated associations.
+- Potential dependence between fixtures could not be ruled out.
+
+### Final Decision
+
+Following joint review and agreement between Samira and Abel:
+
+- Select M3, the additive Poisson regression model, as the final model for Question 2.
+- Retain match location and opponent rank as explanatory variables.
+- Retain Away as the reference category.
+- Retain a linear opponent rank term on the log scale.
+- Do not include an interaction or quadratic opponent rank term.
+- Retain all 46 observations in the primary analysis, as there is no evidence that the eight-goal observation is erroneous.
+- Use the reduced dataset solely for sensitivity analysis.
+- Report the influence of the eight-goal observation on model specification, estimated associations and statistical uncertainty.
+- Acknowledge potential dependence between fixtures and limitations associated with treating opponent rank as numerical.
+- Interpret the findings as statistical associations rather than causal relationships.
+
+The final model was selected based on model comparison, diagnostic assessment, sensitivity analysis, interpretability and the principle of parsimony.
+
+### Supporting Evidence
+
+- `Q2_final_analysis.R`
+- `Q2_linearity_sensitivity.csv`
+- `Q2_linearity_LRT.csv`
+- `Q2_model_comparison.csv`
+- `Q2_likelihood_ratio_tests.csv`
+- `Q2_opponent_rank_linearity_check.csv`
+- `Q2_M3_eight_goal_sensitivity_coefficients.csv`
+- Q2 residual and influence diagnostic plots.
+- Q2 preliminary coefficient and prediction plots.
+
+**Status:** Final model selection, diagnostic assessment and sensitivity analysis completed. Final model agreed by Samira and Abel.
 
 ---
 
