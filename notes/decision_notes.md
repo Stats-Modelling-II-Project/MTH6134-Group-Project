@@ -887,6 +887,14 @@ All programmed reproducibility checks passed.
 - **Reason:** To ensure that all reported numerical results, model comparisons, confidence intervals and figures can be reproduced from the original dataset without unnecessary duplication.
 - **Implementation:** Retain all original scripts in the shared repository and include the consolidated Q2 appendix script in the final report.
 - **Agreed by:** Samira and Abel.
+- 
+- ### Reproducibility Verification
+
+- **Decision:** Use the consolidated Q2 appendix script as the final reproducible code for the report.
+- **Reason:** To ensure that all reported results and figures can be independently reproduced from the original dataset.
+- **Verification:** The complete script was executed successfully without errors. All reported numerical results were reproduced, and both figures and session information were generated.
+- **Verified by:** Samira.
+- **Date:** 29/12/2026.
 
 ---
 
