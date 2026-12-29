@@ -30,10 +30,6 @@ The questions investigate three distinct but complementary aspects of football p
 
 Each question can be investigated using the available datasets and statistical methods covered in the module.
 
-### Final Decision
-
-Retain all three research questions.
-
 ---
 
 ## Decision 1.2 – Allocation of Responsibilities
