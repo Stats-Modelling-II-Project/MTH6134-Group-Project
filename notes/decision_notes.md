@@ -108,37 +108,6 @@ Maintain one shared GitHub repository throughout the project.
 **Date:** 09/12/2026  
 **Contributor:** Ned
 
-### Decision
-
-Investigate binomial logistic regression as the initial modelling approach.
-
-**Response variable:** `injured`
-
-**Potential explanatory variables:**
-
-- Age.
-- Position.
-- Training load.
-- Previous injuries.
-- BMI.
-- Minutes played.
-
-### Justification
-
-The response variable is binary, indicating whether a player sustained an injury during the season. Logistic regression provides an appropriate framework for investigating associations between player characteristics and injury probability.
-
-### Alternatives Considered
-
-Mixed-effects logistic regression may be considered to account for clustering by club if supported by the analysis.
-
-### Evaluation
-
-Pending exploratory analysis, model fitting, model comparison and diagnostic assessment.
-
-### Final Decision
-
-Proceed with logistic regression as the initial modelling approach. Final model selection remains pending.
-
 ---
 
 # 3. Question 2 – Goals Scored
@@ -194,9 +163,7 @@ Proceed with Poisson regression, subject to model comparison and diagnostic asse
 
 ### Justification
 
-Using Away as the reference category allows home advantage to be interpreted relative to away matches.
-
-Treating opponent rank as numerical provides a parsimonious modelling approach given the limited sample size of 46 matches.
+Using Away as the reference category allows home advantage to be interpreted relative to away matches. Treating opponent rank as numerical provides a parsimonious modelling approach given the limited sample size of 46 matches.
 
 ### Alternatives Considered
 
@@ -205,9 +172,7 @@ Treating opponent rank as numerical provides a parsimonious modelling approach g
 
 ### Evaluation
 
-Variable types, missing values, valid goal counts and opponent rankings were checked during data preparation.
-
-The suitability of treating opponent rank as numerical will be assessed during subsequent analysis.
+Variable types, missing values, valid goal counts and opponent rankings were checked during data preparation. The suitability of treating opponent rank as numerical will be assessed during subsequent analysis.
 
 ### Final Decision
 
@@ -238,9 +203,7 @@ Use Spearman correlation to investigate the monotonic association between oppone
 
 ### Justification
 
-Exploratory statistics provide an initial understanding of the response distribution, potential home advantage and the association between opponent strength and attacking performance.
-
-Comparing the mean and variance provides a preliminary indication of potential overdispersion.
+Exploratory statistics provide an initial understanding of the response distribution, potential home advantage and the association between opponent strength and attacking performance. Comparing the mean and variance provides a preliminary indication of potential overdispersion.
 
 ### Evaluation and Findings
 
@@ -251,13 +214,7 @@ Comparing the mean and variance provides a preliminary indication of potential o
 - Mean away goals: 0.870.
 - Spearman correlation: 0.289.
 
-The variance exceeded the mean, suggesting potential overdispersion.
-
-Average home goals were approximately twice average away goals, indicating a potential home advantage.
-
-The Spearman correlation suggested a weak positive monotonic association between opponent rank and goals scored.
-
-One unusual observation involving eight goals scored was identified.
+The variance exceeded the mean, suggesting potential overdispersion. Average home goals were approximately twice average away goals, indicating a potential home advantage. The Spearman correlation suggested a weak positive monotonic association between opponent rank and goals scored. One unusual observation involving eight goals scored was identified.
 
 ### Final Decision
 
@@ -306,15 +263,11 @@ Visual exploration complements descriptive statistics and helps identify:
 - Exploratory regression curves indicated a positive association between opponent rank and goals scored.
 - Location-specific curves suggested a potential interaction between match location and opponent rank.
 
-Observation 8 was identified as an 8–0 home victory against the opponent ranked 24th.
-
-Although unusual, there was no evidence that the observation was erroneous.
+Observation 8 was identified as an 8–0 home victory against the opponent ranked 24th. Although unusual, there was no evidence that the observation was erroneous.
 
 ### Final Decision
 
-Compare additive and interaction Poisson regression models.
-
-Retain the eight-goal observation for initial modelling and assess its influence through diagnostic and sensitivity analyses.
+Compare additive and interaction Poisson regression models. Retain the eight-goal observation for initial modelling and assess its influence through diagnostic and sensitivity analyses.
 
 ### Supporting Evidence
 
@@ -405,11 +358,7 @@ Compare the five candidate models using:
 
 ### Justification
 
-AIC and BIC assess the balance between model fit and complexity.
-
-Likelihood ratio tests assess whether additional explanatory terms significantly improve model fit under the assumed Poisson framework.
-
-Using these criteria together supports a transparent and statistically justified model selection process.
+AIC and BIC assess the balance between model fit and complexity. Likelihood ratio tests assess whether additional explanatory terms significantly improve model fit under the assumed Poisson framework. Using these criteria together supports a transparent and statistically justified model selection process.
 
 ### Evaluation and Findings
 
@@ -462,9 +411,7 @@ Interpret M3 using:
 
 ### Justification
 
-Poisson regression coefficients are estimated on the log scale. Exponentiating coefficients allows interpretation as expected goal ratios.
-
-Confidence intervals quantify uncertainty, while predictions communicate the practical implications of the fitted model.
+Poisson regression coefficients are estimated on the log scale. Exponentiating coefficients allows interpretation as expected goal ratios. Confidence intervals quantify uncertainty, while predictions communicate the practical implications of the fitted model.
 
 ### Alternatives Considered
 
@@ -496,11 +443,7 @@ The prediction plot communicated estimated associations, observed outcomes and u
 
 ### Final Decision
 
-Retain the coefficient interpretation table, prediction tables and both graphs as preliminary analytical outputs.
-
-Prioritise the model-based prediction plot for potential inclusion in the final report.
-
-All estimates and conclusions remain subject to diagnostic and sensitivity assessment by Abel.
+Retain the coefficient interpretation table, prediction tables and both graphs as preliminary analytical outputs. Prioritise the model-based prediction plot for potential inclusion in the final report. All estimates and conclusions remain subject to diagnostic and sensitivity assessment by Abel.
 
 ### Supporting Evidence
 
@@ -598,15 +541,11 @@ The preferred preliminary model requires diagnostic assessment to establish its 
 - Residual deviance ratio: 1.158.
 - Approximate p-value: 0.221.
 
-These checks provided no clear evidence of overdispersion.
-
-The Pearson dispersion check did not trigger a negative binomial model fit.
+These checks provided no clear evidence of overdispersion. The Pearson dispersion check did not trigger a negative binomial model fit.
 
 #### Opponent Rank Functional Form
 
-Adding a quadratic opponent rank term improved deviance by 3.449 on one degree of freedom (p = 0.063).
-
-The relationship between opponent rank and goals scored warrants caution at the extremes.
+Adding a quadratic opponent rank term improved deviance by 3.449 on one degree of freedom (p = 0.063). The relationship between opponent rank and goals scored warrants caution at the extremes.
 
 #### Influence Diagnostics
 
@@ -629,9 +568,7 @@ It was the only observation exceeding the Cook's distance screening threshold of
 - Home goal ratio: 1.706 (95% CI: 0.975–2.984).
 - Opponent rank ratio: 1.034 (95% CI: 0.993–1.077).
 
-Both confidence intervals included one after excluding the observation.
-
-The observation therefore materially affects the strength of the statistical evidence.
+Both confidence intervals included one after excluding the observation. The observation therefore materially affects the strength of the statistical evidence.
 
 #### Dependence Assessment
 
@@ -642,9 +579,7 @@ Using opponent rank as a proxy produced 23 home and away residual pairs.
 - Exploratory residual correlation: 0.337.
 - 95% confidence interval: −0.087 to 0.658.
 
-This exploratory assessment cannot establish independence between fixtures.
-
-The optional random-intercept model was not fitted because the `glmmTMB` package was unavailable.
+This exploratory assessment cannot establish independence between fixtures. The optional random-intercept model was not fitted because the `glmmTMB` package was unavailable.
 
 ### Recommendation
 
@@ -674,15 +609,11 @@ Final model selection and report conclusions remain subject to joint review and 
 
 ### Decision
 
-Conduct further sensitivity analysis to assess whether the evidence supporting a quadratic opponent rank term is influenced by the eight-goal observation identified during model validation.
-
-Determine the final model specification for Question 2 following joint review of the exploratory analysis, model comparisons, diagnostic assessment and sensitivity analyses.
+Conduct further sensitivity analysis to assess whether the evidence supporting a quadratic opponent rank term is influenced by the eight-goal observation identified during model validation. Determine the final model specification for Question 2 following joint review of the exploratory analysis, model comparisons, diagnostic assessment and sensitivity analyses.
 
 ### Justification
 
-Abel's diagnostic assessment identified potential non-linearity in the relationship between opponent rank and goals scored, alongside an influential observation involving an 8–0 home victory against the opponent ranked 24th.
-
-Further investigation was required to determine whether the apparent non-linearity represented a consistent relationship or was sensitive to this individual observation.
+Abel's diagnostic assessment identified potential non-linearity in the relationship between opponent rank and goals scored, alongside an influential observation involving an 8–0 home victory against the opponent ranked 24th. Further investigation was required to determine whether the apparent non-linearity represented a consistent relationship or was sensitive to this individual observation.
 
 ### Alternatives Considered
 
@@ -728,11 +659,7 @@ The likelihood ratio test produced:
 - Degrees of freedom: 1.
 - p-value: 0.4596.
 
-The evidence supporting the quadratic term weakened considerably following exclusion of the influential observation.
-
-This suggests that the apparent non-linearity was sensitive to the eight-goal match rather than providing strong evidence for a more complex functional form.
-
-AIC and BIC comparisons were conducted between models fitted to the same dataset.
+The evidence supporting the quadratic term weakened considerably following exclusion of the influential observation. This suggests that the apparent non-linearity was sensitive to the eight-goal match rather than providing strong evidence for a more complex functional form. AIC and BIC comparisons were conducted between models fitted to the same dataset.
 
 #### Sensitivity of Estimated Associations
 
@@ -743,9 +670,7 @@ Abel's earlier sensitivity analysis demonstrated that excluding the eight-goal o
 | Home vs Away | 2.000 (1.169–3.421) | 1.706 (0.975–2.984) |
 | Opponent rank | 1.056 (1.016–1.097) | 1.034 (0.993–1.077) |
 
-Although both estimated associations remained positive, their confidence intervals included one following exclusion of the influential observation.
-
-The strength of the statistical evidence is therefore sensitive to this observation and should be interpreted with caution.
+Although both estimated associations remained positive, their confidence intervals included one following exclusion of the influential observation. The strength of the statistical evidence is therefore sensitive to this observation and should be interpreted with caution.
 
 #### Overall Model Assessment
 
@@ -803,37 +728,6 @@ The final model was selected based on model comparison, diagnostic assessment, s
 
 **Date:** 09/12/2026  
 **Contributors:** Mahi and Rohit
-
-### Decision
-
-Investigate Poisson regression as the initial modelling approach.
-
-**Response variable:**
-
-- `goals_conceded`
-
-**Explanatory variables:**
-
-- `home_away`
-- `opponent_rank`
-
-### Justification
-
-Goals conceded is a non-negative integer count variable.
-
-Poisson regression provides an appropriate starting point for investigating associations between defensive performance, match location and opponent strength.
-
-### Alternatives Considered
-
-Alternative count regression models may be considered if diagnostic assessment indicates that Poisson regression is unsuitable.
-
-### Evaluation
-
-Pending model fitting, model comparison and diagnostic assessment.
-
-### Final Decision
-
-Proceed with Poisson regression as the initial modelling approach. Final model selection remains pending.
 
 ---
 
