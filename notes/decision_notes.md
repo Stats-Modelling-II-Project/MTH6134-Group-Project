@@ -11,7 +11,7 @@ The document will be updated throughout the project to maintain a transparent re
 
 ## 1. General Project Decisions
 
-| Decision ID | Date | Contributor(s) | Decision | Justification | Alternatives considered | Evaluation and findings | Final decision / status | Supporting evidence |
+| Decision | Date | Contributor(s) | Decision | Justification | Alternatives considered | Evaluation and findings | Final decision / status | Supporting evidence |
 |---|---|---|---|---|---|---|---|---|
 | 1.1 | 09/12/2026 | All group members | Select three research questions investigating player injuries, goals scored and goals conceded. | The questions investigate distinct but complementary aspects of football performance: player availability, attacking performance and defensive performance. They can be investigated using the available datasets and statistical methods covered in the module. | Not documented. | All three questions provide opportunities for statistical modelling and interpretation. | Retain all three research questions. | Project brief and data brief. |
 | 1.2 | 09/12/2026 | All group members | Allocate Q1 to Ned, Q2 to Samira and Abel, and Q3 to Mahi and Rohit. All members will contribute to the final report. | Allows individual responsibility while supporting collaboration, statistical interpretation and report preparation. | Not documented. | Responsibilities allocated across all five members. | Proceed with the agreed allocation. | Who-did-what document. |
