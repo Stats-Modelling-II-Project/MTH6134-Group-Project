@@ -1,11 +1,7 @@
 
 # Decision Notes
 
-## Purpose
-
-This document records the analytical and organisational decisions made throughout the MTH6134 group project, including statistical justifications, alternatives considered, evaluation and supporting evidence.
-
-It will be updated throughout the project to maintain a transparent record of how each analysis developed.
+This document records the decisions made throughout the MTH6134 group project, including statistical justifications, alternatives considered, evaluation and supporting evidence. It will be updated throughout the project to maintain a transparent record of how each analysis developed.
 
 ---
 
