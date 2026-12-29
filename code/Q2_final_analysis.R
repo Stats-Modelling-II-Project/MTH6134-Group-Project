@@ -495,3 +495,5 @@ write.csv(
   "outputs/final figures and tables/Q2_final_model_assessment.csv",
   row.names = FALSE
 )
+
+capture.output()
