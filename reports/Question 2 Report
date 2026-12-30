@@ -1,0 +1,103 @@
+\section*{Analysis 2: Goals scored}
+
+\textbf{Research question:} How are match location and opponent
+strength associated with the number of goals scored by Ashford United?
+
+\subsection*{1. Introduction}
+
+We investigate whether Ashford United scores more goals at home and against weaker opponents, allowing the club to assess expected attacking performance under different match conditions.
+
+\subsection*{2. Data}
+
+The dataset contains 46 matches (23 home and 23 away), with no missing values. Opponent final league rank measures strength (1 = strongest, 24 = weakest) and is balanced across venues.
+Mean goals scored was 1.74 at home (SD = 1.71) and 0.87 away (SD = 0.87), with five and nine goalless matches, respectively. Mean goals against opponents ranked 1--8, 9--16 and 17--24 were 1.06, 0.93 and 1.88, with higher home means in all groups. One home match against the weakest opponent resulted in eight goals (Figure~\ref{fig:q2_predictions}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]
+{figures/Q2_final_prediction_plot.png}
+\caption{Observed goals and fitted means by opponent rank and
+location, with pointwise 95\% confidence intervals for the mean.}
+\label{fig:q2_predictions}
+\end{figure}
+
+\subsection*{3. Methods}
+
+As goals scored is a non-negative count, we assume independent
+$Y_i\sim\mathrm{Poisson}(\mu_i)$, with
+$\mathrm{E}(Y_i)=\mathrm{Var}(Y_i)=\mu_i$.
+The log link ensures positive fitted means. The largest initial
+model is
+
+\[
+\log(\mu_i)=\beta_0+\beta_1H_i+\beta_2R_i+\beta_3H_iR_i,
+\]
+
+where $H_i=1$ for home matches (0 away) and $R_i$ is opponent rank.
+
+Five candidate models were fitted by maximum likelihood and compared using AIC, BIC and likelihood ratio tests (LRTs) at the 5\% significance level for nested models. Adequacy was assessed through residual diagnostics, dispersion, deviance and Cook's distance.
+
+\subsection*{4. Results}
+
+\begin{table}[H]
+\centering
+\caption{Comparison of initial candidate Poisson models.}
+\label{tab:q2_models}
+\begin{tabular}{llrrr}
+\toprule
+Model & Explanatory variables & AIC & BIC & $\Delta$AIC \\
+\midrule
+M0 & Intercept only & 144.49 & 146.32 & 11.06 \\
+M1 & Location & 139.70 & 143.35 & 6.26 \\
+M2 & Opponent rank & 138.23 & 141.89 & 4.80 \\
+\textbf{M3} & \textbf{Location + rank} &
+\textbf{133.43} & \textbf{138.92} & \textbf{0.00} \\
+M4 & Location $\times$ rank & 135.07 & 142.39 & 1.64 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+M3 minimised AIC and BIC among the initial models. Adding rank to M1 improved fit (LRT = 8.26, $p=0.0040$), as did adding location to M2 (LRT = 6.80, $p=0.0091$). The interaction provided little evidence of improvement ($p=0.548$). A quadratic rank term reduced AIC to 131.98, but BIC favoured
+M3 and the LRT was inconclusive ($p=0.063$). Evidence for curvature weakened after excluding the eight-goal match ($p=0.460$). We therefore retained M3 for parsimony, using all 46 matches:
+
+\[
+\log(\widehat{\mu}_i)=-0.899+0.693H_i+0.05435R_i.
+\]
+
+\begin{table}[H]
+\centering
+\caption{Selected model estimates and 95\% Wald confidence
+intervals for expected goal ratios.}
+\label{tab:q2_coefficients}
+\begin{tabular}{lrrrrl}
+\toprule
+Variable & Estimate & SE & $p$-value & Ratio & 95\% CI \\
+\midrule
+Home (vs away) & 0.693 & 0.274 & 0.0114 & 2.00
+& (1.17, 3.42) \\
+Rank (per place) & 0.054 & 0.019 & 0.0051 & 1.056
+& (1.016, 1.097) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Holding rank constant, expected goals were twice as high at home as away. At a given venue, each one-place increase in opponent rank was associated with 5.6\% more expected goals (95\% CI: 1.6--9.7\%). Against a rank-12 opponent, expected goals were 1.56 at home (95\% CI: 1.12--2.18) and 0.78 away (95\% CI: 0.50--1.23).
+
+Residual deviance (49.78 on 43 df, $p=0.221$) and Pearson dispersion (0.990) indicated no clear evidence of inadequate fit or overdispersion, although goodness-of-fit tests are approximate for small fitted means. Figure~\ref{fig:q2_diagnostics} shows no clear systematic curvature, with discrete residual bands expected for count data. The Q--Q plot broadly follows the reference line, although residual normality is not a Poisson assumption.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]
+{figures/Q2_final_diagnostic_plot.pdf}
+\caption{Standardised deviance residuals against fitted values
+(left) and normal Q--Q plot (right).}
+\label{fig:q2_diagnostics}
+\end{figure}
+
+Observation 8 was influential (Cook's distance = 0.639, exceeding $4/46=0.087$). Excluding it reduced the home ratio to 1.706 (95\% CI: 0.975--2.984) and rank ratio to 1.034 (95\% CI: 0.993--1.077). Both associations remained positive but lost statistical significance at the 5\% level. The observation was retained as there was no evidence of a recording error.
+
+\subsection*{5. Conclusions}
+
+Ashford tended to score more at home and against weaker opponents, although statistical significance was sensitive to one influential match. The small sample, potential dependence between fixtures and use of final league rank as a proxy for opponent strength limit the generalisability of these findings. The results describe associations rather than causal effects. Future work could investigate a mixed model with an opponent-specific random effect.
+
+\clearpage
