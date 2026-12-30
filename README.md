@@ -1,5 +1,5 @@
 # MTH6134: Group Project (Midland Premier League)
-**Contributors:** Samira Azizi, Mahi, Neda, Abel, Rohit    
+**Contributors:** Samira Azizi, Mahi, Abel, Neda, Rohit    
 
 ### 1. Project Overview
 
