@@ -60,7 +60,7 @@ separately for the individual reports.
 - `who_did_what.md` - Record of each member's contributions.
 - `decision_notes.md` - Record of modelling decisions, alternatives
   considered and reasons for selecting the final models.
-- 'Q2_handover.md' - Hand over the analysis to Abel for independent diagnostic and sensitivity assessment.
+- `Q2_handover.md` - Hand over the analysis to Abel for independent diagnostic and sensitivity assessment.
 
 **Reports**
 - Group Report
