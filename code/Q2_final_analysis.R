@@ -316,11 +316,11 @@ final_prediction_plot <- ggplot() +
   ) +
   
   scale_colour_manual(
-    values = c("Away" = "#0072B2", "Home" = "#D55E00")
+    values = c("Away" = "red", "Home" = "blue")
   ) +
   
   scale_fill_manual(
-    values = c("Away" = "#0072B2", "Home" = "#D55E00")
+    values = c("Away" = "red", "Home" = "blue")
   ) +
   
   scale_x_continuous(
