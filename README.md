@@ -33,12 +33,11 @@ The additional dataset, `ashford_matches_individual.csv`, is used separately for
 
 **Code**
 - `Q1_Neda_injuries.R`
-- `Q2_Samira_goals_scored.R`
-- `Q2_Abel_goals_scored.R`
+- `Q2_samira_goals_scored.R`
+- `Q2_abel_goals_scored.R`
 - `Q2_final_analysis.R`
 - `Q2_appendix.R`
-- `Q3_Mahi_goals_conceded.R`
-- `Q3_Rohit_goals_conceded.R`
+- `Q3_mahhi__and_rohit_goals_conceded.R`
 - `final_reproducibility.R`
 
 **Outputs**
