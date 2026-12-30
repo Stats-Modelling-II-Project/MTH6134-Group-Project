@@ -200,7 +200,7 @@ theme_set(theme_minimal(base_size = 12))
 
 # DISTRIBUTION OF GOALS SCORED
 p1 <- ggplot(q2_data, aes(x = goals_scored)) +
-  geom_bar(fill = "steelblue", colour = "white") +
+  geom_bar(fill = "blue", colour = "white") +
   scale_x_continuous(breaks = 0:8) +
   labs(
     title = "Distribution of Goals Scored",
@@ -240,8 +240,8 @@ p2 <- ggplot(
     size = 2
   ) +
   scale_fill_manual(
-    values = c("Away" = "grey70",
-               "Home" = "steelblue")
+    values = c("Away" = "grey",
+               "Home" = "blue")
   ) +
   scale_y_continuous(breaks = 0:8) +
   labs(
@@ -273,7 +273,7 @@ p3 <- ggplot(
       height = 0,
       seed = 6134
     ),
-    colour = "steelblue",
+    colour = "blue",
     size = 2.5,
     alpha = 0.7
   ) +
@@ -325,8 +325,8 @@ p4 <- ggplot(
     se = FALSE
   ) +
   scale_colour_manual(
-    values = c("Away" = "darkorange",
-               "Home" = "steelblue")
+    values = c("Away" = "red",
+               "Home" = "blue")
   ) +
   scale_x_continuous(breaks = seq(1, 24, by = 2)) +
   scale_y_continuous(breaks = 0:8) +
@@ -612,11 +612,11 @@ p5 <- ggplot(
   geom_hline(
     yintercept = 2,
     linetype = "dashed",
-    colour = "grey40"
+    colour = "grey"
   ) +
   scale_fill_manual(
-    values = c("TRUE" = "steelblue",
-               "FALSE" = "grey70")
+    values = c("TRUE" = "blue",
+               "FALSE" = "grey")
   ) +
   scale_y_continuous(
     expand = expansion(mult = c(0, 0.15))
@@ -711,7 +711,7 @@ p6 <- ggplot(
   geom_hline(
     yintercept = 1,
     linetype = "dashed",
-    colour = "grey40"
+    colour = "grey"
   ) +
   geom_errorbar(
     aes(
@@ -719,11 +719,11 @@ p6 <- ggplot(
       ymax = Upper_95_CI
     ),
     width = 0.15,
-    colour = "steelblue"
+    colour = "blue"
   ) +
   geom_point(
     size = 3.5,
-    colour = "steelblue"
+    colour = "blue"
   ) +
   scale_y_log10() +
   coord_flip() +
@@ -819,14 +819,14 @@ p7 <- ggplot(
   ) +
   scale_colour_manual(
     values = c(
-      "Away" = "darkorange",
-      "Home" = "steelblue"
+      "Away" = "red",
+      "Home" = "blue"
     )
   ) +
   scale_fill_manual(
     values = c(
-      "Away" = "darkorange",
-      "Home" = "steelblue"
+      "Away" = "red",
+      "Home" = "blue"
     )
   ) +
   scale_x_continuous(
