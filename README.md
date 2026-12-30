@@ -52,7 +52,7 @@ The additional dataset, `ashford_matches_individual.csv`, is used separately for
 - `who_did_what.md` - Record of each member's contributions.
 - `decision_notes.md` - Record of modelling decisions, alternatives
   considered and reasons for selecting the final models.
-- `Q2_handover.md` - Q2 Hand over summary for Abel to start the independent diagnostic and sensitivity assessment.
+- `Q2_handover.md` - Hand over summary for Abel to start the independent diagnostic and sensitivity assessment for question 2.
 
 **Reports**
 - Group Report
