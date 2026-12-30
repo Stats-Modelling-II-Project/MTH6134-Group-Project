@@ -1,6 +1,5 @@
-# Author: Samira
-# Question 2:
-# How are match location and opponent strength associated with the number of goals scored by Ashford United?
+# Question 2 - How are match location and opponent strength associated with the number of goals scored by Ashford United?
+# Contributors: Samira
 
 
 # 1. DATA IMPORT
