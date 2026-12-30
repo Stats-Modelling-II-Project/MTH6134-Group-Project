@@ -215,7 +215,7 @@ M4 was relatively close under AIC, with a difference of 1.639, but had a higher 
 
 ---
 
-## 3.7 – Preliminary Interpretation
+## 3.7 – Initial Interpretation
 
 **Date:** 09/12/2026  
 **Contributor:** Samira
@@ -527,7 +527,7 @@ All programmed reproducibility checks passed. The consolidated script was kept f
 
 ---
 
-## 3.13 – Report Appendix
+## 3.13 – Q2 Report Appendix
 
 **Date:** 29/12/2026  
 **Agreed by:** Samira and Abel  
