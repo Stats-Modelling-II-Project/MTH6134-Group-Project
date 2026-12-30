@@ -2,6 +2,8 @@
 
 This document records each group member's contributions to the MTH6134 project, including completed tasks and supporting files.
 
+---
+
 ## Contribution Log
 
 | Date | Member | Question | Task completed | Supporting evidence |
