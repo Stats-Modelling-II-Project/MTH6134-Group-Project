@@ -80,21 +80,7 @@ For each research question, we aim to:
 Earlier analyses, alternative models and unused outputs are kept
 in the repository to show how our work developed.
 
-### 6. Working with GitHub and RStudio
-
-- Pull the latest changes before starting work.
-- Make changes in the relevant R script.
-- Save outputs in the appropriate folders.
-- Update the contribution record and decision notes when needed.
-- Stage, commit and push changes with a clear commit message.
-- Avoid overwriting another member's work without discussing it first.
-
-Use relative file paths so that the scripts can run on different
-computers. Save tables as CSV files and graphs as PNG or PDF files.
-
-The final R script should reproduce the results used in the group report.
-
-### 7. Final Submission
+### 6. Final Submission
 
 **Group submission:**
 - Group report (maximum four pages).
