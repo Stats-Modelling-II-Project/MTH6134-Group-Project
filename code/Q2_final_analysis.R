@@ -1,5 +1,5 @@
-# Question 2 (final analysis) - How are match location and opponent strength associated with the number of goals scored by Ashford United?
-# Contributors: Samira
+# [QUESTION 2 (final analysis)] How are match location and opponent strength associated with the number of goals scored by Ashford United?
+# [CONTRIBUTORS] Samira
 
 # 1. Load data and prepare variables
 q2_data <- read.csv("data/ashford_matches.csv")
