@@ -2,12 +2,7 @@
 
 ### 1. Project Overview
 
-This repository contains our group project for MTH6134 Statistical
-Modelling II at Queen Mary University of London.
-
-The project investigates player injuries, attacking performance and
-defensive performance using simulated data from the 2023/24 Midland
-Premier League season.
+This repository contains our group project for MTH6134 Statistical Modelling II at Queen Mary University of London. The project investigates player injuries, attacking performance and defensive performance using simulated data from the 2023/24 Midland Premier League season.
 
 **Submission deadline:** 6 January 2027, 23:59.
 
@@ -19,8 +14,7 @@ Premier League season.
 | Q2 | How are match location and opponent strength associated with the number of goals scored by Ashford United? | Poisson regression | Samira and Abel |
 | Q3 | How are match location and opponent strength associated with the number of goals conceded by Ashford United? | Poisson regression | Mahi and Rohit |
 
-Each member is responsible for their allocated analysis. All members
-contribute to reviewing the results and completing the group report.
+Each member is responsible for their allocated analysis. All members contribute to reviewing the results and completing the group report.
 
 ### 3. Datasets
 
@@ -29,8 +23,7 @@ contribute to reviewing the results and completing the group report.
 | `league_players.csv` | Player characteristics and injury information across 24 clubs | 620 |
 | `ashford_matches.csv` | Ashford United's match results and opponent information | 46 |
 
-The additional dataset, `ashford_matches_individual.csv`, is used
-separately for the individual reports.
+The additional dataset, `ashford_matches_individual.csv`, is used separately for the individual reports.
 
 ### 4. Repository Structure
 
@@ -76,8 +69,7 @@ For each research question, we aim to:
 - Interpret results using estimates and confidence intervals.
 - Discuss the limitations of the analysis.
 
-Earlier analyses, alternative models and unused outputs are kept
-in the repository to show how our work developed.
+Earlier analyses, alternative models and unused outputs are kept in the repository to show how our work developed.
 
 ### 6. Final Submission
 
