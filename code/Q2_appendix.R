@@ -2,6 +2,7 @@
 # How are match location and opponent strength associated with the number of goals scored by Ashford United?
 # Run from the repository root. Required package: ggplot2.
 
+
 # [1] DATA PREPERATION AND DESCRIPTIVE STATISTICS
 if (!requireNamespace("ggplot2", quietly = TRUE)) {
   stop("Install ggplot2 using install.packages('ggplot2').")
@@ -51,6 +52,7 @@ save_table(aggregate(goals_scored ~ rank_group, q2_data, mean),
 save_table(aggregate(goals_scored ~ rank_group + home_away,
                      q2_data, mean), "Q2_rank_location_summary.csv")
 
+
 # [2] INITIAL POISSON MODEL SELECTION (report Table 1)
 m0 <- glm(goals_scored ~ 1, poisson("log"), q2_data)
 m1 <- glm(goals_scored ~ home_away, poisson("log"), q2_data)
@@ -81,6 +83,7 @@ save_table(rbind(lrt(m0, m1, "M0 vs M1"),
                  lrt(m0, m3, "M0 vs M3")),
            "Q2_likelihood_ratio_tests.csv")
 
+                     
 # [3] RANK LINEARITY AND SENSITIVITY TO THE EIGHT-GOAL MATCH
 m_quadratic <- update(m3, . ~ . + I(opponent_rank^2))
 influential_row <- which(q2_data$goals_scored == 8)
@@ -97,6 +100,7 @@ save_table(rbind(lrt(m3, m_quadratic, "All matches"),
                  lrt(m3_reduced, m_quad_reduced, "Without eight goals")),
            "Q2_linearity_LRT.csv")
 
+                     
 # [4] SELECTED MODEL: M3 WITH ALL MATCHES (report Table 2)
 # Exponentiated coefficients and Wald 95% confidence intervals.
 coefficient_table <- function(model) {
@@ -120,6 +124,7 @@ sensitivity <- rbind(
 save_table(subset(sensitivity, Variable != "(Intercept)"),
            "Q2_final_sensitivity_analysis.csv")
 
+                     
 # [5] EXPECTED GOALS AND POINTWISE 95% CONFIDENCE INTERVALS
 final_predictions <- expand.grid(opponent_rank = 1:24,
   home_away = factor(c("Away", "Home"), levels = c("Away", "Home")))
@@ -155,6 +160,7 @@ final_prediction_plot <- ggplot() +
 ggsave(file.path(out, "Q2_final_prediction_plot.pdf"),
        final_prediction_plot, width = 7, height = 4.5, bg = "white")
 
+                     
 # [6] GOODNESS OF FIT, DISPERSION AND INFLUENCE
 pearson <- sum(residuals(m3, type = "pearson")^2)
 df <- df.residual(m3)
@@ -183,6 +189,7 @@ qqnorm(std_res, main = "", pch = 19, cex = 0.7)
 qqline(std_res, col = "red")
 dev.off()
 
+                     
 # [7] EXPLANORATORY PAIRED-RESIDUAL CHECK (dependence limitation)
 # Opponent rank is a proxy for opponent identity within this season.
 paired <- data.frame(opponent_rank = q2_data$opponent_rank,
@@ -196,6 +203,7 @@ print(nrow(pairs))
 print(cor.test(pairs$residual_home, pairs$residual_away))
 # This exploratory check does not establish independence.
 # A mixed model is proposed as future work, not used in the report.
+
 
 # [8] RECORD R AND PACKAGE VERSIONS FOR REPRODUCIBILITY 
 capture.output(sessionInfo(), file = file.path(out, "Q2_session_info.txt"))
