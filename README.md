@@ -1,5 +1,4 @@
-# MTH6134 – Statistical Modelling II
-## Group Project: Midland Premier League 2023/24
+# MTH6134 – Statistical Modelling II (Group Project: Midland Premier League 2023/24)
 
 ### 1. Project Overview
 
