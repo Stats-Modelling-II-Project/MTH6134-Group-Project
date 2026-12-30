@@ -30,8 +30,6 @@ contribute to reviewing the results and completing the group report.
 | `league_players.csv` | Player characteristics and injury information across 24 clubs | 620 |
 | `ashford_matches.csv` | Ashford United's match results and opponent information | 46 |
 
-The data are simulated, and all clubs and players are fictional.
-
 The additional dataset, `ashford_matches_individual.csv`, is used
 separately for the individual reports.
 
@@ -44,6 +42,8 @@ separately for the individual reports.
 - `Q1_Neda_injuries.R`
 - `Q2_Samira_goals_scored.R`
 - `Q2_Abel_goals_scored.R`
+- 'Q2_final_analysis.R'
+- 'Q2_appendix.R'
 - `Q3_Mahi_goals_conceded.R`
 - `Q3_Rohit_goals_conceded.R`
 - `final_reproducibility.R`
@@ -54,11 +54,13 @@ separately for the individual reports.
 - Model Comparisons
 - Diagnostic Plots
 - Final Figures and Tables
+- Q2 appendix
 
 **Notes**
-- `who_did_what.md` – Record of each member's contributions.
-- `decision_notes.md` – Record of modelling decisions, alternatives
+- `who_did_what.md` - Record of each member's contributions.
+- `decision_notes.md` - Record of modelling decisions, alternatives
   considered and reasons for selecting the final models.
+- 'Q2_handover.md' - Hand over the analysis to Abel for independent diagnostic and sensitivity assessment.
 
 **Reports**
 - Group Report
@@ -95,7 +97,7 @@ The final R script should reproduce the results used in the group report.
 ### 7. Final Submission
 
 **Group submission:**
-- Group report (maximum four pages of narrative).
+- Group report (maximum four pages).
 - R code appendix.
 - Link to the shared GitHub repository.
 - One-page Group Contribution Summary.
