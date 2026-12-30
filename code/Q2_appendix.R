@@ -2,7 +2,7 @@
 # How are match location and opponent strength associated with the number of goals scored by Ashford United?
 # Run from the repository root. Required package: ggplot2.
 
-# 1. Data preparation and descriptive statistics
+# [1] DATA PREPERATION AND DESCRIPTIVE STATISTICS
 if (!requireNamespace("ggplot2", quietly = TRUE)) {
   stop("Install ggplot2 using install.packages('ggplot2').")
 }
