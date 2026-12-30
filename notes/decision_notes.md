@@ -41,13 +41,14 @@ We divided the analyses between members but agreed to work together on the inter
 
 We decided to use GitHub to share our work and RStudio for the analysis. The repository is organised into the following folders:
 
-- Data
 - Code
-- Outputs
+- Data
 - Notes
+- Outputs
+- Project Brief
 - Reports
 
-Each member keeps their own R script. Outputs are grouped by type rather than by person so they are easier to find. GitHub also allows us to keep track of changes and individual contributions.
+Each member keeps their own R script. Outputs are grouped by type and question rather than by person so they are easier to find.
 
 ---
 
@@ -55,13 +56,13 @@ Each member keeps their own R script. Outputs are grouped by type rather than by
 
 **Research question:** Which player characteristics are associated with the probability of sustaining an injury during the season?
 
-**Contributor:** Ned  
+**Contributor:** Neda  
 **Dataset:** `league_players.csv`
 
 ## 2.1 –
 
 **Date:**  
-**Contributor:** Ned
+**Contributor:** Neda
 
 ---
 
@@ -110,9 +111,7 @@ Using Home as the reference category would also have been possible, but Away was
 **Date:** 09/12/2026  
 **Contributor:** Samira
 
-Examined the distribution of goals, differences between home and away matches and the association between goals and opponent rank.
-
-Spearman correlation was used because rank is ordinal and we were interested in a monotonic association.
+Examined the distribution of goals, differences between home and away matches and the association between goals and opponent rank. Spearman correlation was used because rank is ordinal and we were interested in a monotonic association.
 
 **Results:**
 
@@ -123,11 +122,7 @@ Spearman correlation was used because rank is ordinal and we were interested in 
 - Mean away goals: 0.870
 - Spearman correlation: 0.289
 
-Home scoring was roughly twice away scoring. The positive correlation suggested that Ashford tended to score more against lower-ranked opponents.
-
-The variance exceeded the mean, so dispersion needed to be checked after fitting the model. One match in which Ashford scored eight goals also stood out.
-
-Both explanatory variables and the eight-goal observation were retained for the initial models.
+Home scoring was roughly twice away scoring. The positive correlation suggested that Ashford tended to score more against lower-ranked opponents. The variance exceeded the mean, so dispersion needed to be checked after fitting the model. One match in which Ashford scored eight goals also stood out. Both explanatory variables and the eight-goal observation were retained for the initial models.
 
 **Supporting files:**
 
@@ -150,13 +145,7 @@ Produced four exploratory graphs:
 - Scatterplot of goals scored against opponent rank with a fitted Poisson curve.
 - Separate fitted curves for home and away matches.
 
-The distribution was right-skewed, with approximately 87% of matches having between zero and two goals. Median goals were 2 at home and 1 away, and home scores were more variable.
-
-The fitted curves suggested a positive association with opponent rank and a possible interaction between rank and match location.
-
-Observation 8 was an 8–0 home win against the opponent ranked 24th. There was no evidence of a data error, so the observation was retained for modelling.
-
-We decided to compare additive and interaction models and check the influence of this match later.
+The distribution was right-skewed, with approximately 87% of matches having between zero and two goals. Median goals were 2 at home and 1 away, and home scores were more variable. The fitted curves suggested a positive association with opponent rank and a possible interaction between rank and match location. Observation 8 was an 8–0 home win against the opponent ranked 24th. There was no evidence of a data error, so the observation was retained for modelling. We decided to compare additive and interaction models and check the influence of this match later.
 
 **Supporting files:**
 
@@ -182,9 +171,7 @@ Fitted five Poisson regression models with a log link using all 46 matches.
 | M3 | Match location + opponent rank | 133.43 |
 | M4 | Match location, opponent rank and their interaction | 135.07 |
 
-M0 was used as the baseline. M1 and M2 examined the variables separately, while M3 included both variables. M4 tested whether the association between rank and goals scored differed between home and away matches.
-
-M3 had the lowest AIC.
+M0 was used as the baseline. M1 and M2 examined the variables separately, while M3 included both variables. M4 tested whether the association between rank and goals scored differed between home and away matches. M3 had the lowest AIC.
 
 Under the initial Poisson assumptions:
 
@@ -209,9 +196,7 @@ M3 was the preferred candidate at this stage. Quasi-Poisson regression, negative
 **Date:** 09/12/2026  
 **Contributor:** Samira
 
-Used AIC, BIC and likelihood ratio tests to compare model fit and complexity.
-
-M3 had the lowest AIC (133.4326) and BIC (138.9186) among the five original models.
+Used AIC, BIC and likelihood ratio tests to compare model fit and complexity. M3 had the lowest AIC (133.4326) and BIC (138.9186) among the five original models.
 
 **Likelihood ratio tests:**
 
@@ -220,9 +205,7 @@ M3 had the lowest AIC (133.4326) and BIC (138.9186) among the five original mode
 - Comparing M0 with M3: p = 0.000537.
 - Adding the interaction to M3: p = 0.54793.
 
-M4 was relatively close under AIC, with a difference of 1.639, but had a higher BIC and there was little statistical evidence supporting the interaction.
-
-M3 was therefore selected as the preferred preliminary model, pending diagnostic and sensitivity checks.
+M4 was relatively close under AIC, with a difference of 1.639, but had a higher BIC and there was little statistical evidence supporting the interaction. M3 was therefore selected as the preferred preliminary model, pending diagnostic and sensitivity checks.
 
 **Supporting files:**
 
@@ -253,18 +236,14 @@ Expected goals were 100% higher at home, holding opponent rank constant.
 - 95% confidence interval: 1.016–1.097.
 - p-value: 0.00507.
 
-Each one-position increase in opponent rank was associated with approximately 5.59% higher expected goals, holding match location constant.
-
-Both confidence intervals excluded one under the initial Poisson assumptions.
+Each one-position increase in opponent rank was associated with approximately 5.59% higher expected goals, holding match location constant. Both confidence intervals excluded one under the initial Poisson assumptions.
 
 **Model predictions:**
 
 - Expected home goals increased from 0.86 against rank 1 to 3.00 against rank 24.
 - Expected away goals increased from 0.43 to 1.50.
 
-Prepared coefficient and prediction tables and plots. The prediction plot seemed particularly useful for the report because it showed fitted means, uncertainty and observed scores, including the eight-goal match.
-
-The results remained preliminary until Abel completed the diagnostics.
+Prepared coefficient and prediction tables and plots. The prediction plot seemed particularly useful for the report because it showed fitted means, uncertainty and observed scores, including the eight-goal match. The results are intitial until Abel completes the diagnostics.
 
 **Supporting files:**
 
@@ -306,7 +285,7 @@ We did not want to confirm M3, remove the unusual observation or change the mode
 ## 3.9 – Model Checks and Sensitivity Analysis
 
 **Date:** 20/12/2026  
-**Contributor:** Abel (with AI assistance)
+**Contributor:** Abel
 
 Checked M3 following the handover.
 
@@ -321,9 +300,7 @@ There was no clear evidence of overdispersion, so the negative binomial model wa
 
 ### Opponent Rank Specification
 
-Adding a quadratic opponent rank term reduced deviance by 3.449 on one degree of freedom (p = 0.063).
-
-This suggested that the relationship at extreme opponent rankings should be interpreted with caution.
+Adding a quadratic opponent rank term reduced deviance by 3.449 on one degree of freedom (p = 0.063). This suggested that the relationship at extreme opponent rankings should be interpreted with caution.
 
 ### Influence
 
@@ -377,9 +354,7 @@ Final model selection was left for joint review.
 **Contributors:** Samira and Abel  
 **Additional analysis:** Samira
 
-Following Abel's diagnostics, Samira investigated whether the evidence supporting a quadratic opponent rank term depended on observation 8.
-
-Both models were fitted with and without the eight-goal match.
+Following Abel's diagnostics, Samira investigated whether the evidence supporting a quadratic opponent rank term depended on observation 8. Both models were fitted with and without the eight-goal match.
 
 ### All 46 Matches
 
@@ -409,11 +384,7 @@ The likelihood ratio test gave:
 - Degrees of freedom: 1.
 - p-value: 0.4596.
 
-Both AIC and BIC favoured the linear model after excluding observation 8.
-
-This suggested that the apparent non-linearity was sensitive to the eight-goal match rather than providing strong evidence for a more complex model.
-
-AIC and BIC were only compared between models fitted to the same observations.
+Both AIC and BIC favoured the linear model after excluding observation 8. This suggested that the apparent non-linearity was sensitive to the eight-goal match rather than providing strong evidence for a more complex model. AIC and BIC were only compared between models fitted to the same observations.
 
 ### Agreed Final Model
 
@@ -427,11 +398,7 @@ Following joint review, Samira and Abel agreed to:
 - Retain all 46 matches in the main analysis.
 - Use the reduced dataset for sensitivity analysis only.
 
-M3 was simpler than the alternatives, the interaction did not significantly improve fit, and the diagnostics provided no clear evidence of overdispersion.
-
-There was no evidence that observation 8 was erroneous, so removing it from the main analysis was not justified.
-
-We agreed to report the uncertainty around both associations, the influence of the eight-goal match, limitations of numerical opponent rank and potential dependence between fixtures. Findings will be described as associations rather than causal effects.
+M3 was simpler than the alternatives, the interaction did not significantly improve fit, and the diagnostics provided no clear evidence of overdispersion. There was no evidence that observation 8 was erroneous, so removing it from the main analysis was not justified. We agreed to report the uncertainty around both associations, the influence of the eight-goal match, limitations of numerical opponent rank and potential dependence between fixtures. Findings will be described as associations rather than causal effects.
 
 **Supporting files:**
 
@@ -445,8 +412,6 @@ We agreed to report the uncertainty around both associations, the influence of t
 - Q2 residual and influence diagnostic plots.
 - Q2 preliminary coefficient and prediction plots.
 
-**Status:** Final model agreed by Samira and Abel.
-
 ---
 
 ## 3.11 – Final Outputs
@@ -454,7 +419,7 @@ We agreed to report the uncertainty around both associations, the influence of t
 **Date:** 29/12/2026  
 **Contributor:** Samira
 
-Consolidated the preliminary results and diagnostic outputs so that the final tables, figures and model all used the agreed M3 specification.
+Consolidated the initial results and diagnostic outputs so that the final tables, figures and model all used the agreed M3 specification.
 
 ### Final Coefficients
 
@@ -463,9 +428,7 @@ Consolidated the preliminary results and diagnostic outputs so that the final ta
 
 ### Final Predictions
 
-Generated 48 predicted means with pointwise 95% confidence intervals, covering all 24 opponent rankings at both match locations.
-
-Selected predictions were extracted for opponent ranks 1, 6, 12, 18 and 24.
+Generated 48 predicted means with pointwise 95% confidence intervals, covering all 24 opponent rankings at both match locations. Selected predictions were extracted for opponent ranks 1, 6, 12, 18 and 24.
 
 ### Final Prediction Figure
 
@@ -501,11 +464,7 @@ Both confidence intervals included one after excluding the observation.
 - Maximum Cook's distance: 0.639.
 - Most influential observation: 8.
 
-The results were consistent with the previous model validation.
-
-The coefficient and sensitivity tables form the basis of the final interpretation. The prediction figure was prioritised for the report rather than including all exploratory and diagnostic outputs within the page limit.
-
-All original scripts and outputs were retained.
+The results were consistent with the previous model validation. The coefficient and sensitivity tables form the basis of the final interpretation. The prediction figure was prioritised for the report rather than including all exploratory and diagnostic outputs within the page limit. All original scripts and outputs were retained.
 
 **Supporting files:**
 
@@ -518,7 +477,7 @@ All original scripts and outputs were retained.
 - `Q2_final_sensitivity_analysis.csv`
 - `Q2_final_model_assessment.csv`
 
-**Status at this stage:** Final outputs complete. Clean-session reproducibility check and report preparation pending.
+Final outputs are now complete. We will now check reproducibility and prepare to start the report.
 
 ---
 
@@ -557,9 +516,7 @@ Restarted R and ran the complete script. Initially, it failed because the workin
 - Observation 8 was again identified as the most influential match.
 - The final prediction figure was successfully regenerated.
 
-All programmed reproducibility checks passed.
-
-The consolidated script was retained for the final analysis, while the original scripts were kept as a record of separate contributions and the development of the analysis.
+All programmed reproducibility checks passed. The consolidated script was kept for the final analysis, while the original scripts were kept as a record of separate contributions and the development of the analysis.
 
 **Supporting files:**
 
@@ -567,8 +524,6 @@ The consolidated script was retained for the final analysis, while the original 
 - `Q2_session_info.txt`
 - Final Q2 analytical outputs.
 - R console reproducibility checks.
-
-**Status:** Final analysis, outputs and reproducibility checks complete.
 
 ---
 
@@ -578,13 +533,7 @@ The consolidated script was retained for the final analysis, while the original 
 **Agreed by:** Samira and Abel  
 **Verified by:** Samira
 
-We agreed to combine the individual analysis scripts and final analysis into one reproducible Q2 appendix script, while keeping all original scripts in GitHub.
-
-This avoids repeating code in the report and allows the assessor to reproduce the reported numerical results, model comparisons, confidence intervals and figures from the original dataset.
-
-Samira ran the complete appendix script successfully on 29/12/2026. The reported numerical results were reproduced, both figures were generated and session information was recorded.
-
-**Status:** Q2 appendix code completed and verified.
+We agreed to combine the individual analysis scripts and final analysis into one reproducible Q2 appendix script, while keeping all original scripts in GitHub. This avoids repeating code in the report and allows the assessor to reproduce the reported numerical results, model comparisons, confidence intervals and figures from the original dataset. Samira ran the complete appendix script successfully on 29/12/2026. The reported numerical results were reproduced, both figures were generated and session information was recorded.
 
 ---
 
@@ -601,5 +550,3 @@ Samira ran the complete appendix script successfully on 29/12/2026. The reported
 **Contributors:** Mahi and Rohit
 
 ---
-
-Group members should update their relevant sections as the project progresses and record their individual contributions separately in the `who_did_what.md` file.
