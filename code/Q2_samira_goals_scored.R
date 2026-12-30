@@ -2,11 +2,11 @@
 # Contributors: Samira
 
 
-# 1. DATA IMPORT
+# [1] DATA IMPORT
 matches <- read.csv("data/ashford_matches.csv")
 
 
-# 2. INITIAL DATA INSPECTION
+# [2] INITIAL DATA INSPECTION
 # View the first six observations
 head(matches)
 # Check the dimensions of the dataset
@@ -27,7 +27,7 @@ table(matches$goals_scored)
 range(matches$opponent_rank)
 
 
-# 3. DATA PREPARATION
+# [3] DATA PREPARATION
 # Select variables relevant to Question 2
 q2_data <- matches[, c("goals_scored",
                        "home_away",
@@ -68,8 +68,8 @@ summary(q2_data)
 dim(q2_data)
 
 
-# 4. DESCRIPTIVE STATISTICS
-# 4.1 Overall goals scored statistics
+# [4] DESCRIPTIVE STATISTICS
+# OVERALL GOALS SCORED STATISTICS 
 overall_stats <- data.frame(
   Matches = nrow(q2_data),
   Total_Goals = sum(q2_data$goals_scored),
@@ -92,7 +92,7 @@ write.csv(
   row.names = FALSE
 )
 
-# 4.2 Goals scored by match location
+# GOALS SCORED BY MATCH LOCATION 
 location_stats <- do.call(
   rbind,
   lapply(split(q2_data$goals_scored,
@@ -129,7 +129,7 @@ write.csv(
   row.names = FALSE
 )
 
-# 4.3 Frequency distribution of goals scored
+# FREQUENCY DISTRIBUTION OF GOALS SCORED 
 goal_frequency <- as.data.frame(
   table(q2_data$goals_scored)
 )
@@ -153,7 +153,7 @@ write.csv(
   row.names = FALSE
 )
 
-#4.4 Opponent rank descriptive statistics
+# OPPONENT RANK DESCRIPTIVE STATISTICS 
 rank_stats <- data.frame(
   Mean_Rank = mean(q2_data$opponent_rank),
   Median_Rank = median(q2_data$opponent_rank),
@@ -183,7 +183,8 @@ print(location_stats)
 print(goal_frequency)
 print(rank_stats)
 
-# 5. EXPLORATORY GRAPHS
+
+# [5] EXPLORATORY GRAPHS
 library(ggplot2)
 
 # Define the output folder
@@ -197,7 +198,7 @@ dir.create(graph_folder,
 # Set a consistent theme for all graphs
 theme_set(theme_minimal(base_size = 12))
 
-# 5.1 Distribution of goals scored
+# DISTRIBUTION OF GOALS SCORED
 p1 <- ggplot(q2_data, aes(x = goals_scored)) +
   geom_bar(fill = "steelblue", colour = "white") +
   scale_x_continuous(breaks = 0:8) +
@@ -217,7 +218,7 @@ ggsave(
   dpi = 300
 )
 
-# 5.2 Goals scored by match location
+# GOALS SCORED BY MATCH LOCATION 
 p2 <- ggplot(
   q2_data,
   aes(x = home_away,
@@ -260,7 +261,7 @@ ggsave(
   dpi = 300
 )
 
-# 5.3 Goals scored against opponent rank
+# GOALS SCORED AGAINST OPPONENT RANK
 p3 <- ggplot(
   q2_data,
   aes(x = opponent_rank,
@@ -301,7 +302,7 @@ ggsave(
   dpi = 300
 )
 
-# 5.4 Goals scored against opponent rank by location
+# GOALS SCORED AGAINST OPPONENT RANK BY LOCATION 
 p4 <- ggplot(
   q2_data,
   aes(x = opponent_rank,
@@ -347,13 +348,12 @@ ggsave(
   dpi = 300
 )
 
-# 5.5 Investigate unusually high scoring observation
-
+# INVESTIGATE UNUSUALLY HIGH SCORING OBSERVATION 
 matches[matches$goals_scored == 8, ]
 
 
-# 6. INITIAL POISSON REGRESSION MODELS
-# 6.1 Model 0: Intercept-only model
+# [6] INITIAL POISSON REGRESSION MODELS
+# MODEL 0: INTERCEPT-ONLY MODEL
 m0 <- glm(
   goals_scored ~ 1,
   family = poisson(link = "log"),
@@ -365,7 +365,7 @@ summary(m0)
 # Estimated mean goals scored
 exp(coef(m0))
 
-# 6.2 Model 1: Match location
+# MODEL 1: MATCH LOCATION 
 m1 <- glm(
   goals_scored ~ home_away,
   family = poisson(link = "log"),
@@ -389,7 +389,7 @@ summary(m2)
 # Exponentiated coefficients
 exp(coef(m2))
 
-# 6.4 Model 3: Additive model
+# MODEL 3: ADDITIVE MODEL
 m3 <- glm(
   goals_scored ~ home_away + opponent_rank,
   family = poisson(link = "log"),
@@ -401,7 +401,7 @@ summary(m3)
 # Exponentiated coefficients
 exp(coef(m3))
 
-# 6.5 Model 4: Interaction model
+# MODEL 4: INTERACTION MODEL 
 m4 <- glm(
   goals_scored ~ home_away * opponent_rank,
   family = poisson(link = "log"),
@@ -413,7 +413,7 @@ summary(m4)
 # Exponentiated coefficients
 exp(coef(m4))
 
-# 6.6 Check candidate model fitting
+# CHECK CANDIDATE MODEL FITTING
 candidate_models <- list(
   M0 = m0,
   M1 = m1,
@@ -435,7 +435,7 @@ sapply(candidate_models, function(model) {
   length(coef(model))
 })
 
-# 6.7 Extract candidate model coefficients
+# EXTRACT CANDIDATE MODEL COEFFIECIENTS
 model_coefficients <- do.call(
   rbind,
   lapply(names(candidate_models), function(model_name) {
@@ -484,8 +484,8 @@ summary(m3)
 summary(m4)
 
 
-# 7. MODEL COMPARISON AND SELECTION
-# 7.1 Compare candidate models using AIC and BIC
+# [7] MODEL COMPARISON AND SELECTION
+# COMPARE CANDIDATE MODELS USING AIC AND BIC
 
 model_comparison <- data.frame(
   Model = names(candidate_models),
@@ -527,7 +527,7 @@ write.csv(
   row.names = FALSE
 )
 
-# 7.2 Likelihood ratio tests between nested models
+# LIKELIHOOD RATIO TESTS BETWEEN NESTED MODELS 
 # Does match location improve the baseline model?
 lrt_01 <- anova(m0, m1, test = "Chisq")
 
@@ -554,7 +554,7 @@ print(lrt_23)
 print(lrt_34)
 print(lrt_03)
 
-# 7.3 Summarise likelihood ratio tests
+# SUMMARISE LIKELIHOOD RATIO TESTS 
 lrt_results <- list(
   "M0 vs M1" = lrt_01,
   "M0 vs M2" = lrt_02,
@@ -594,7 +594,7 @@ write.csv(
   row.names = FALSE
 )
 
-# 7.4 Visualise model comparison
+# VISUALISE MODEL COMPARISON 
 p5 <- ggplot(
   model_comparison,
   aes(
@@ -642,7 +642,7 @@ ggsave(
   dpi = 300
 )
 
-# 7.5 Identify the preferred preliminary model
+# IDENTIFY THE PREFERRED INITIAL MODEL
 # Identify the model with the lowest AIC
 best_aic_model <- model_comparison$Model[
   which.min(model_comparison$AIC)
@@ -670,8 +670,8 @@ print(best_aic_model)
 print(best_bic_model)
 
 
-# 8. PRELIMINARY MODEL INTERPRETATION
-# 8.1 Extract coefficients and confidence intervals
+# [8] INITIAL MODEL INTERPRETATION
+# EXTRACT COEFFICIENTS AND CONFIDENCE INTERVALS
 coef_summary <- coef(summary(preferred_model))
 
 coef_ci <- confint.default(
@@ -698,7 +698,7 @@ interpretation_table <- interpretation_table[
 
 print(interpretation_table)
 
-# 8.2 Visualise estimated goal ratios
+# VISUALISE ESTIMATED GOAL RATIOS 
 interpretation_table$Variable <- c(
   "Home vs Away",
   "Opponent rank (per position)"
@@ -737,7 +737,7 @@ p6 <- ggplot(
 
 print(p6)
 
-# 8.3 Generate model-based predictions
+# GENERATE MODEL-BASED PREDICTIONS
 prediction_data <- expand.grid(
   opponent_rank = 1:24,
   home_away = factor(
@@ -768,7 +768,7 @@ prediction_data$Upper_95_CI <-
 
 print(prediction_data)
 
-# 8.4 Predictions at selected opponent ranks
+# PREDICTIONS AT SELECTED OPPONENT RANKS
 selected_predictions <- subset(
   prediction_data,
   opponent_rank %in% c(1, 6, 12, 18, 24)
@@ -782,7 +782,7 @@ selected_predictions <- selected_predictions[
 
 print(selected_predictions)
 
-# 8.5 Plot predicted goals with confidence intervals
+# PLOT PREDICTED GOALS WITH CONFIDENCE INTERVALS 
 p7 <- ggplot(
   prediction_data,
   aes(
@@ -845,7 +845,7 @@ p7 <- ggplot(
 
 print(p7)
 
-# 8.6 Save preliminary interpretation outputs
+# SAVE INITIAL INTERPRETATION OUTPUTS
 final_folder <-
   "outputs/final figures and tables"
 
@@ -914,8 +914,8 @@ print(interpretation_table)
 print(selected_predictions)
 
 
-# 9. FINAL CHECKS AND HANDOVER
-# 9.1 Confirm candidate models converged
+# [9] FINAL CHECKS AND HANDOVER TO ABEL 
+# CONFIRM CANDIDATE MODELS CONVERGED 
 convergence_check <- sapply(
   candidate_models,
   function(m) m$converged
@@ -923,7 +923,7 @@ convergence_check <- sapply(
 
 print(convergence_check)
 
-# 9.2 Confirm all models used the same observations
+# CONFIRM ALL MODELS USED THE SAME OBSERVATIONS 
 observation_check <- sapply(
   candidate_models,
   nobs
@@ -936,9 +936,8 @@ print(formula(preferred_model))
 print(AIC(preferred_model))
 print(BIC(preferred_model))
 
-# 9.4 Confirm reference category
+# CONFIRM REFERENCE CATEGORY 
 print(levels(q2_data$home_away))
 
-# 9.5 Record software and package versions
+# RECORD SOFTWARE AND PACKAGE VERSIONS
 sessionInfo()
-
