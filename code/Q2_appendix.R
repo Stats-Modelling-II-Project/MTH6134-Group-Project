@@ -191,7 +191,7 @@ dev.off()
 
                      
 # [7] EXPLANORATORY PAIRED-RESIDUAL CHECK (dependence limitation)
-# Opponent rank is a proxy for opponent identity within this season.
+# Opponent rank is a substitute variable for opponent identity within this season.
 paired <- data.frame(opponent_rank = q2_data$opponent_rank,
   home_away = q2_data$home_away, residual = residuals(m3, type = "pearson"))
 home <- subset(paired, home_away == "Home", c(opponent_rank, residual))
