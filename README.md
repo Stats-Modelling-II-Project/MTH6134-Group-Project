@@ -42,8 +42,8 @@ separately for the individual reports.
 - `Q1_Neda_injuries.R`
 - `Q2_Samira_goals_scored.R`
 - `Q2_Abel_goals_scored.R`
-- 'Q2_final_analysis.R'
-- 'Q2_appendix.R'
+- `Q2_final_analysis.R`
+- `Q2_appendix.R`
 - `Q3_Mahi_goals_conceded.R`
 - `Q3_Rohit_goals_conceded.R`
 - `final_reproducibility.R`
