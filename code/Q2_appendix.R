@@ -1,6 +1,6 @@
-# MTH6134 group project - Analysis 2: Goals scored (Samira and Abel)
-# How are match location and opponent strength associated with the number of goals scored by Ashford United?
+# Question 2 - How are match location and opponent strength associated with the number of goals scored by Ashford United?
 # Run from the repository root. Required package: ggplot2.
+# Contributors: Samira and Abel
 
 
 # [1] DATA PREPERATION AND DESCRIPTIVE STATISTICS
