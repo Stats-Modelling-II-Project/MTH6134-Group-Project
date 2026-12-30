@@ -52,7 +52,7 @@ M3 is the preferred preliminary model:
 
 M3 had the lowest AIC and BIC. The likelihood ratio tests showed that adding opponent rank to M1 (p = 0.00405) and match location to M2 (p = 0.00914) improved model fit. Adding an interaction to M3 did not significantly improve fit (p = 0.54793). Although M4 had a similar AIC, I selected M3 for further checks because it is simpler and there was little evidence supporting the interaction.
 
-## 5. Preliminary Results
+## 5. Initial Results
 
 | Variable | Goal Ratio | 95% Wald CI | P-value |
 |---|---:|---:|---:|
