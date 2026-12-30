@@ -76,8 +76,8 @@ Earlier analyses, alternative models and unused outputs are kept in the reposito
 **Group submission:**
 - Group report (maximum four pages).
 - R code appendix.
+- Group Contribution Summary.
 - Link to the shared GitHub repository.
-- One-page Group Contribution Summary.
 
 **Individual submission:**
 - Individual analysis (500 words, one figure or table and R code appendix).
