@@ -1,7 +1,8 @@
 # [QUESTION 2: Final Analysis] How are match location and opponent strength associated with the number of goals scored by Ashford United?
 # [CONTRIBUTORS] Samira
 
-# 1. Load data and prepare variables
+
+# [1] LOAD DATA AND PREPARE VARIABLES 
 q2_data <- read.csv("data/ashford_matches.csv")
 
 q2_data$home_away <- factor(
@@ -13,7 +14,8 @@ q2_data$home_away <- factor(
 str(q2_data)
 colSums(is.na(q2_data))
 
-# 2. Compare linear and quadratic rank specifications
+
+# [2] COMPARE LINEAR AND QUADTRATIC RANK SPECIFICATIONS 
 # Additive Poisson model
 m_linear <- glm(
   goals_scored ~ home_away + opponent_rank,
@@ -36,8 +38,8 @@ BIC(m_linear, m_quadratic)
 # Likelihood ratio test
 anova(m_linear, m_quadratic, test = "Chisq")
 
-# 3. Sensitivity of the rank specification
 
+# [3] SENSITIVITY OF THE RANK SPECIFICATION
 # Identify the eight-goal observation
 influential_row <- which(
   q2_data$goals_scored == 8
@@ -78,7 +80,8 @@ anova(
   test = "Chisq"
 )
 
-# 4. Summarise model specification sensitivity
+
+# [4] SUMMARISE MODEL SPECIFICATION SENSITIVITY 
 linearity_sensitivity <- data.frame(
   Dataset = c(
     "All matches",
@@ -120,7 +123,8 @@ linearity_sensitivity <- data.frame(
 
 print(linearity_sensitivity)
 
-# 5. Save sensitivity analysis results
+
+# [5] SAVE SENSITIVITY ANALYSIS RESULTS 
 dir.create(
   "outputs/model comparisons",
   recursive = TRUE,
@@ -134,7 +138,6 @@ write.csv(
 )
 
 # Save likelihood ratio test results
-
 lrt_full <- anova(
   m_linear, m_quadratic,
   test = "Chisq"
@@ -171,7 +174,7 @@ write.csv(
 )
 
 
-# FINAL COEFFICIENT INTERPRETATION
+# [6] FINAL COEFFICIENT INTERPRETATION
 # Extract final model coefficients
 coef_summary <- summary(m_linear)$coefficients
 
@@ -206,7 +209,7 @@ write.csv(
 )
 
 
-# FINAL MODEL PREDICTIONS
+# [7] FINAL MODEL PREDICTIONS
 # Create prediction dataset
 final_predictions <- expand.grid(
   opponent_rank = 1:24,
@@ -271,7 +274,7 @@ write.csv(
 )
 
 
-# FINAL PREDICTION FIGURE
+# [8] FINAL PREDICTION FIGURE
 library(ggplot2)
 
 final_prediction_plot <- ggplot() +
@@ -366,7 +369,7 @@ ggsave(
 )
 
 
-# FINAL SENSITIVITY ANALYSIS TABLE
+# [9] FINAL SENSITIVITY ANALYSIS TABLE
 # Function to extract model results
 extract_sensitivity <- function(model, dataset_label) {
   
@@ -414,7 +417,7 @@ write.csv(
 )
 
 
-# FINAL MODEL ASSESSMENT SUMMARY
+# [10] FINAL MODEL ASSESSMENT SUMMARY
 # Calculate Pearson chi-squared statistic
 pearson_chisq <- sum(
   residuals(m_linear, type = "pearson")^2
@@ -498,7 +501,7 @@ write.csv(
 capture.output()
 
 
-# FINAL RESIDUAL DIAGNOSTIC FIGURE
+# [11] FINAL RESIDUAL DIAGNOSTIC FIGURE
 pdf(
   "outputs/final figures and tables/Q2_final_diagnostic_plot.pdf",
   width = 7,
@@ -542,7 +545,7 @@ qqline(std_res, col = "red")
 dev.off()
 
 
-# DESCRIPTIVE STATISTICS BY OPPONENT STRENGTH
+# [12] DESCRIPTIVE STATISTICS BY OPPONENT STRENGTH
 q2_data$rank_group <- cut(
   q2_data$opponent_rank,
   breaks = c(0, 8, 16, 24),
@@ -563,4 +566,3 @@ rank_group_overall <- aggregate(
 
 print(rank_group_stats)
 print(rank_group_overall)
-
