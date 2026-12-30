@@ -1,4 +1,4 @@
-# MTH6134 Group Project (Midland Premier League 2023/24)
+# MTH6134: Group Project (Midland Premier League)
 
 ### 1. Project Overview
 
