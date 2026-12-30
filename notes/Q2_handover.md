@@ -6,6 +6,8 @@
 
 The initial analysis is now complete, with model checks and validation remaining. This file summarises the findings from my initial analysis for Abel to review before taking over the diagnostic and sensitivity analyses.
 
+---
+
 ## 1. Research Question
 
 How are match location and opponent strength associated with the number of goals scored by Ashford United?
