@@ -54,7 +54,7 @@ separately for the individual reports.
 - Model Comparisons
 - Diagnostic Plots
 - Final Figures and Tables
-- Q2 appendix
+- Q2 Appendix
 
 **Notes**
 - `who_did_what.md` - Record of each member's contributions.
