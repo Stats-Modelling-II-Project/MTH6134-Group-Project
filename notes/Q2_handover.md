@@ -1,115 +1,84 @@
-# Question 2 - Preliminary Analysis and Handover
+# Q2 – Initial Analysis and Handover
 
-**Prepared by:** Samira  
+**Started by:** Samira 
+**To be continued by:** Abel 
 **Date:** 09/12/2026  
-**Next contributor:** Abel  
-**Status:** Preliminary analysis completed; model validation pending.
 
-## 1. Research question
+The initial analysis is now complete, with model checks and validation remaining. This file summarises the findings from my initial analysis for Abel to review before taking over the diagnostic and sensitivity analyses.
+
+## 1. Research Question
 
 How are match location and opponent strength associated with the number of goals scored by Ashford United?
 
-## 2. Dataset and variables
+## 2. Data
 
 **Dataset:** `ashford_matches.csv`
 
-- Number of observations: 46 matches.
+- 46 matches.
 - Response variable: `goals_scored`.
-- Categorical explanatory variable: `home_away`.
-- Numerical explanatory variable: `opponent_rank`.
-- Reference category: Away.
-- Higher numerical opponent ranks represent weaker opponents.
+- Explanatory variables: `home_away` and `opponent_rank`.
+- Away is the reference category.
+- Opponent rank is treated as numerical, with higher ranks representing weaker opponents.
 
-## 3. Exploratory analysis findings
+## 3. Exploratory Findings
 
 - Ashford scored 60 goals across 46 matches.
-- Mean goals scored per match: 1.304.
-- Variance of goals scored: 1.994.
+- Mean goals scored: 1.304.
+- Variance: 1.994.
 - Mean home goals: 1.739.
 - Mean away goals: 0.870.
-- Fourteen matches ended without Ashford scoring.
+- Ashford did not score in 14 matches.
 - Spearman correlation between opponent rank and goals scored: 0.289.
-- One unusual observation was identified: an 8–0 home victory against the opponent ranked 24th.
 
-The eight-goal observation has been retained in the preliminary analysis but requires investigation during model validation.
+Home scoring was roughly twice away scoring. The variance exceeded the mean, so dispersion should be checked after fitting the model. Observation 8 was an 8–0 home win against the opponent ranked 24th. I have kept this observation in the analysis, but its influence needs to be checked.
 
-## 4. Candidate models
+## 4. Model Comparison
 
-Five Poisson regression models with a log link were fitted.
+I fitted five Poisson regression models with a log link.
 
 | Model | Specification | AIC | BIC |
 |---|---|---:|---:|
 | M0 | Intercept only | 144.492 | 146.320 |
 | M1 | Match location | 139.696 | 143.353 |
 | M2 | Opponent rank | 138.229 | 141.886 |
-| M3 | Additive model | 133.433 | 138.919 |
-| M4 | Interaction model | 135.072 | 142.386 |
+| M3 | Location + rank | 133.433 | 138.919 |
+| M4 | Location, rank and interaction | 135.072 | 142.386 |
 
-## 5. Preliminary model selection
-
-The additive Poisson regression model (M3) was selected provisionally.
-
-Model specification:
+M3 is the preferred preliminary model:
 
 `goals_scored ~ home_away + opponent_rank`
 
-M3 achieved the lowest AIC and BIC among the five candidate models.
+M3 had the lowest AIC and BIC. The likelihood ratio tests showed that adding opponent rank to M1 (p = 0.00405) and match location to M2 (p = 0.00914) improved model fit. Adding an interaction to M3 did not significantly improve fit (p = 0.54793). Although M4 had a similar AIC, I selected M3 for further checks because it is simpler and there was little evidence supporting the interaction.
 
-Likelihood ratio tests supported retaining opponent rank after accounting for match location (p = 0.00405) and match location after accounting for opponent rank (p = 0.00914).
+## 5. Preliminary Results
 
-The interaction did not significantly improve model fit (p = 0.54793), although M4 received relatively similar support under AIC.
-
-## 6. Preliminary statistical findings
-
-| Variable | Goal ratio | 95% Wald CI | P-value |
+| Variable | Goal Ratio | 95% Wald CI | P-value |
 |---|---:|---:|---:|
-| Home vs Away | 2.000 | 1.169–3.421 | 0.01137 |
+| Home vs away | 2.000 | 1.169–3.421 | 0.01137 |
 | Opponent rank | 1.056 | 1.016–1.097 | 0.00507 |
 
-Holding opponent rank constant, expected goals scored at home were twice those scored away.
+Expected goals at home were twice those away, holding opponent rank constant. Each one-position increase in opponent rank was associated with approximately 5.59% higher expected goals, holding match location constant. These results still depend on the Poisson assumptions and need to be reviewed after the diagnostics.
 
-Holding match location constant, each one-position increase in opponent rank was associated with a 5.59% increase in expected goals.
+## 6. Remaining Work for Abel
 
-These findings are conditional on the preliminary Poisson modelling assumptions.
-
-## 7. Remaining analytical work
-
-The following analyses are proposed for model validation:
-
-- Assess Pearson and residual deviance dispersion.
+- Check Pearson dispersion and residual deviance.
 - Examine residuals against fitted values and explanatory variables.
-- Assess the assumed log-linear relationship with opponent rank.
-- Investigate influential observations using appropriate influence measures.
-- Conduct sensitivity analysis with and without the eight-goal observation.
-- Compare coefficient estimates, confidence intervals and conclusions across sensitivity models.
-- Consider potential dependence between home and away fixtures against the same opponents.
-- Investigate alternative count regression models if diagnostics indicate that the Poisson model is inadequate.
-- Confirm the final model and regenerate interpretation outputs if required.
+- Check whether the relationship with opponent rank is linear on the log scale.
+- Check for influential observations using Cook's distance and leverage.
+- Refit the model without observation 8 and compare coefficients and confidence intervals.
+- Consider possible dependence between home and away fixtures against the same opponents.
+- Consider alternative count models if the Poisson diagnostics suggest a problem.
 
-The unusual observation should not be permanently excluded solely because it is extreme.
+The eight-goal observation should not be removed from the final analysis just because it is unusual. Once these checks are complete, we can review the results together and agree on the final model and conclusions.
 
-## 8. Reproducibility
+## 7. Code and Outputs
 
-The preliminary analysis is contained in:
+The initial analysis is contained in: `Q2_Samira_goals_scored.R`
 
-`Q2_Samira_goals_scored.R`
+The preferred model is stored as `m3` and `preferred_model` when the script is run. The descriptive statistics, exploratory graphs, model comparisons and preliminary interpretation outputs are saved in the relevant output folders.
 
-The preferred preliminary model is stored as `preferred_model` and `m3` when the script is executed.
-
-All exploratory graphs, descriptive statistics, model comparisons and preliminary interpretation outputs are stored in the corresponding shared output folders.
-
-## 9. Recommended final report figure
-
-The preliminary model-based prediction plot is recommended for potential inclusion in the group report:
+## 8. Suggested Figure for the Report
 
 `Q2_preliminary_prediction_plot.png`
 
-The figure displays predicted mean goals by opponent rank and match location, observed match outcomes and pointwise 95% confidence intervals.
-
-The figure and statistical conclusions should be reassessed following model validation.
-
-## 10. Final status
-
-Preliminary model development, selection and interpretation are complete.
-
-Final model adequacy, sensitivity analysis and statistical conclusions remain pending. Both contributors should review the validated results before finalising Question 2 for the group report.
+I suggest using the prediction plot because it shows observed goals, separate fitted curves for home and away matches and pointwise 95% confidence intervals for the estimated means. The figure and interpretation can be updated if the final model changes following the diagnostic checks.
