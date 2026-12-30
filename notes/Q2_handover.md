@@ -1,8 +1,8 @@
 # Q2 – Initial Analysis and Handover
 
-**Started by:** Samira 
-**To be continued by:** Abel
-**Date:** 09/12/2026  
+**Started by:** Samira   
+**Continuted by:** Abel 
+**Date:** 09/12/2026 
 
 The initial analysis is now complete, with model checks and validation remaining. This file summarises the findings from my initial analysis for Abel to review before taking over the diagnostic and sensitivity analyses.
 
