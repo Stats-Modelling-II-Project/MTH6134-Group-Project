@@ -1,10 +1,9 @@
 # Q2 – Initial Analysis and Handover
 
-The initial analysis is now complete, with model checks and validation remaining. This file summarises the findings from my initial analysis for Abel to review before taking over the diagnostic and sensitivity analyses.
-
-**Started by:** Samira  
-**Continued by:** Abel  
+**Contributors:** Samira and Abel    
 **Date:** 09/12/2026  
+
+The initial analysis is now complete, with model checks and validation remaining. This file summarises the findings from my initial analysis for Abel to review before taking over the diagnostic and sensitivity analyses.
 
 ---
 
