@@ -2,7 +2,7 @@
 
 ### 1. Project Overview
 
-This repository contains our group project for MTH6134 Statistical Modelling II at Queen Mary University of London. The project investigates player injuries, attacking performance and defensive performance using simulated data from the 2023/24 Midland Premier League season.
+This repository contains our group project for MTH6134 Statistical Modelling II. The project investigates player injuries, attacking performance and defensive performance using simulated data from the 2023/24 Midland Premier League season.
 
 **Submission deadline:** 6 January 2027, 23:59.
 
