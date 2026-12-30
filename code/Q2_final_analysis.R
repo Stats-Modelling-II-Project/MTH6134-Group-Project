@@ -1,5 +1,4 @@
-# Question 2 - Final Analysis
-# Goals scored by Ashford United
+# Question 2 (Final Analysis) - How are match location and opponent strength associated with the number of goals scored by Ashford United?
 # Contributors: Samira
 
 # 1. Load data and prepare variables
