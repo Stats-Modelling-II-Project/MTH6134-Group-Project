@@ -32,6 +32,7 @@ This document records each group member's contributions to the MTH6134 project, 
 | 29/12/2026 | Samira | Q2 | Recorded R session and package information and documented the successful reproducibility checks. | `Q2_session_info.txt`, Decision 3.12 |
 | 29/12/2026 | Samira | Q2 | Combined the original analysis scripts and final analysis into one reproducible appendix script, removing duplicated code. | `code/Q2_appendix.R` |
 | 29/12/2026 | Samira | Q2 | Ran the consolidated appendix and verified that the reported results, figures and session information were reproduced. | `code/Q2_appendix.R`, `outputs/q2 appendix/`, Decision 3.13 |
+| 30/12/2026 | Samira | Q2 | Completed the Q2 section of the group report, including exploratory findings, model selection, interpretation, diagnostic results, sensitivity analysis and limitations. Incorporated the final prediction figure and R code appendix. | Group Report, `Q2_final_prediction_plot.pdf`, `Q2_appendix.R` |
 
 ## Updating the Record
 
