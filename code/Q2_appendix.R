@@ -1,6 +1,6 @@
-# Question 2 (appendix) - How are match location and opponent strength associated with the number of goals scored by Ashford United?
+# [QUESTION 2: Appendix] How are match location and opponent strength associated with the number of goals scored by Ashford United?
 # Run from the repository root. Required package: ggplot2.
-# Contributors: Samira and Abel
+# [CONTRIBUTORS] Samira and Abel
 
 
 # [1] DATA PREPERATION AND DESCRIPTIVE STATISTICS
