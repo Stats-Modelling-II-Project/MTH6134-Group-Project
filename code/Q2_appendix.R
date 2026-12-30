@@ -51,7 +51,7 @@ save_table(aggregate(goals_scored ~ rank_group, q2_data, mean),
 save_table(aggregate(goals_scored ~ rank_group + home_away,
                      q2_data, mean), "Q2_rank_location_summary.csv")
 
-# 2. Initial Poisson model selection (report Table 1)
+# [2] INITIAL POISSON MODEL SELECTION (report Table 1)
 m0 <- glm(goals_scored ~ 1, poisson("log"), q2_data)
 m1 <- glm(goals_scored ~ home_away, poisson("log"), q2_data)
 m2 <- glm(goals_scored ~ opponent_rank, poisson("log"), q2_data)
@@ -81,7 +81,7 @@ save_table(rbind(lrt(m0, m1, "M0 vs M1"),
                  lrt(m0, m3, "M0 vs M3")),
            "Q2_likelihood_ratio_tests.csv")
 
-# 3. Rank linearity and sensitivity to the eight-goal match
+# [3] RANK LINEARITY AND SENSITIVITY TO THE EIGHT-GOAL MATCH
 m_quadratic <- update(m3, . ~ . + I(opponent_rank^2))
 influential_row <- which(q2_data$goals_scored == 8)
 stopifnot(length(influential_row) == 1)
@@ -97,7 +97,7 @@ save_table(rbind(lrt(m3, m_quadratic, "All matches"),
                  lrt(m3_reduced, m_quad_reduced, "Without eight goals")),
            "Q2_linearity_LRT.csv")
 
-# 4. Selected model: M3 with all matches (report Table 2)
+# [4] SELECTED MODEL: M3 WITH ALL MATCHES (report Table 2)
 # Exponentiated coefficients and Wald 95% confidence intervals.
 coefficient_table <- function(model) {
   s <- summary(model)$coefficients
@@ -120,7 +120,7 @@ sensitivity <- rbind(
 save_table(subset(sensitivity, Variable != "(Intercept)"),
            "Q2_final_sensitivity_analysis.csv")
 
-# 5. Expected goals and pointwise 95% confidence intervals
+# [5] EXPECTED GOALS AND POINTWISE 95% CONFIDENCE INTERVALS
 final_predictions <- expand.grid(opponent_rank = 1:24,
   home_away = factor(c("Away", "Home"), levels = c("Away", "Home")))
 pred <- predict(m3, newdata = final_predictions,
@@ -131,7 +131,7 @@ final_predictions$Upper_95_CI <- exp(pred$fit + 1.96 * pred$se.fit)
 save_table(final_predictions, "Q2_final_model_predictions.csv")
 print(subset(final_predictions, opponent_rank == 12))
 
-# Figure 1: observations, fitted means and confidence intervals
+# [Figure 1] observations, fitted means and confidence intervals
 final_prediction_plot <- ggplot() +
   geom_ribbon(data = final_predictions,
     aes(x = opponent_rank, ymin = Lower_95_CI,
@@ -155,7 +155,7 @@ final_prediction_plot <- ggplot() +
 ggsave(file.path(out, "Q2_final_prediction_plot.pdf"),
        final_prediction_plot, width = 7, height = 4.5, bg = "white")
 
-# 6. Goodness of fit, dispersion and influence
+# [6] GOODNESS OF FIT, DISPERSION AND INFLUENCE
 pearson <- sum(residuals(m3, type = "pearson")^2)
 df <- df.residual(m3)
 stat <- c(pearson, deviance(m3))
@@ -172,7 +172,7 @@ save_table(data.frame(Observation = seq_len(nrow(q2_data)),
   q2_data[required], Cook_distance = cook, Leverage = leverage),
   "Q2_influence.csv")
 
-# Figure 2: standardised deviance residuals and normal Q-Q plot
+# [Figure 2] standardised deviance residuals and normal Q-Q plot
 pdf(file.path(out, "Q2_final_diagnostic_plot.pdf"), width = 7, height = 2.8)
 par(mfrow = c(1, 2), mar = c(4, 4, 1, 1), cex = 0.85)
 std_res <- rstandard(m3, type = "deviance")
@@ -183,7 +183,7 @@ qqnorm(std_res, main = "", pch = 19, cex = 0.7)
 qqline(std_res, col = "red")
 dev.off()
 
-# 7. Exploratory paired-residual check (dependence limitation)
+# [7] EXPLANORATORY PAIRED-RESIDUAL CHECK (dependence limitation)
 # Opponent rank is a proxy for opponent identity within this season.
 paired <- data.frame(opponent_rank = q2_data$opponent_rank,
   home_away = q2_data$home_away, residual = residuals(m3, type = "pearson"))
@@ -197,5 +197,5 @@ print(cor.test(pairs$residual_home, pairs$residual_away))
 # This exploratory check does not establish independence.
 # A mixed model is proposed as future work, not used in the report.
 
-# Record R and package versions for reproducibility.
+# [8] RECORD R AND PACKAGE VERSIONS FOR REPRODUCIBILITY 
 capture.output(sessionInfo(), file = file.path(out, "Q2_session_info.txt"))
